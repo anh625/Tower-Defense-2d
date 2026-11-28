@@ -16,4 +16,5 @@ base_damage = 10
 has_immortal_skill = true
 immortal_skill_cd = 15.0
 has_rest_skill = true
+rest_skill_cd = 10.0
 metadata/_custom_type_script = "uid://bi3inxdbbfsvx"

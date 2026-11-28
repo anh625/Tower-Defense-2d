@@ -37,6 +37,10 @@ var ultra_regeneration_timer: float = 0.0
 var heal_reduction: float = 0.0
 var heal_reduction_timer: float = 0.0
 
+##Hiệu ứng tăng tốc
+var speed_up_timer: float = 0
+
+
 ## Hiệu ứng miễn choáng
 var is_stun_immunity: bool = false
 var stun_immunity_timer: float = 0.0
@@ -72,6 +76,8 @@ const EXPLOSION_FX_PATH: String = "res://scenes/effects/explosion_fx.tscn"
 @onready var hp_label: Label = find_child("HpEnemy", true, false) as Label
 @onready var hit_armor_label: Label = find_child("HitArmorLabel", true, false) as Label
 @onready var hit_shield_label: Label = find_child("HitShieldLabel", true, false) as Label
+@onready var hp_progress_bar: ProgressBar = find_child("HpProgressBar", true, false) as ProgressBar
+
 
 var min_hp: int
 
@@ -86,8 +92,17 @@ func _ready() -> void:
 			#print("Đã nạp sprite cho enemy")
 	else:
 		current_hp = 100
+	
+	# 1. Lấy StyleBoxFlat của phần Fill
+	var fill_style := hp_progress_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	
+	# (Khuyên dùng) Nhân bản riêng để nếu nhiều quái (Enemy) dùng chung scene sẽ không bị đổi màu lây sang nhau
+	fill_style = fill_style.duplicate()
+	hp_progress_bar.add_theme_stylebox_override("fill", fill_style)
+	
 	min_hp = current_hp
 	hp_label.text = str(current_hp)
+	hp_progress_bar.value = 100
 	hit_armor_label.visible = false
 	hit_shield_label.visible = false
 	#hp_label.modulate = Color()
@@ -239,16 +254,24 @@ func _physics_process(delta: float) -> void:
 			ultra_regeneration_timer = 0
 			regen_bonus = 0
 	
+	#Skill nghỉ ngơi:
 	if rest_cd > 0:
 		rest_cd -= delta
 		if rest_cd <= 0:
 			is_rest_ready = true
 			rest_cd = 0
 			
+	#Skill tăng tốc:
+	if speed_up_timer > 0:
+		speed_up_timer -= delta
+		if speed_up_timer <= 0:
+			speed_up_timer = 0
+			reset_default_speed()
+	
 	# Di chuyển theo Path2D
 	var move_speed: float = data.move_speed if data else 100.0
 	progress += move_speed * speed_multiplier * delta
-	hp_label.text = str(current_hp)
+	#hp_label.text = str(current_hp)
 	
 	if progress_ratio >= 1.0:
 		reach_base()
@@ -281,6 +304,7 @@ func take_damage(damage: float, armor_penetration: float = 0.0) -> void:
 	var actual_damage: int = int(max(1.0, final_dmg))
 	
 	current_hp -= actual_damage
+	_update_hp_ui()
 	#if current_hp < min_hp:
 		#min_hp = current_hp
 		#print("min_hp: ", min_hp)
@@ -307,6 +331,7 @@ func _process_nebula_burn_tick() -> void:
 	# Ví dụ: 3% Max HP/giây -> mỗi 0.5s đốt 1.5% Max HP (Boss 3000 máu mất 45 máu/nhịp)
 	var burn_dmg: int = int(clampf(data.max_hp * burn_percent_per_sec * 0.5, 2.0, 25))
 	current_hp -= burn_dmg
+	_update_hp_ui()
 	#if current_hp < min_hp:
 		#min_hp = current_hp
 		#print("min_hp: ", min_hp)
@@ -529,6 +554,10 @@ func activate_rest(duration: float = data.rest_skill_duration) -> void:
 		is_rest_ready = false
 		dispel_all_debuff()
 		apply_freeze(0.01, 0.4)
+		var tweet: Tween = create_tween()
+		tweet.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		tweet.tween_interval(0.5)
+		tweet.tween_callback(func(): speed_up(1.0, duration - 0.6))
 		immune_cc(duration)
 		activate_ultra_regeneration(0.3, duration)
 		rest_cd = maxf(data.rest_skill_cd, duration*2)
@@ -560,6 +589,7 @@ func self_recovery() -> void:
 	var hp_bonus: int = int(data.base_regen_percent*data.max_hp*(1.0+regen_bonus)*(1.0-heal_reduction))
 	#if regen_bonus > 0
 	current_hp = clampi(current_hp+hp_bonus, 0, data.max_hp)
+	_update_hp_ui()
 	#print("hp_bonus: ", hp_bonus)
 
 ##Skill siêu hồi phục
@@ -568,3 +598,10 @@ func activate_ultra_regeneration(multiplier: float, duration: float) -> void:
 	regen_bonus =  maxf(multiplier, 0)
 	ultra_regeneration_timer = maxf(duration, 0)
 	
+func speed_up(multiplier: float, duration: float) -> void:
+	speed_multiplier = 1.0 + multiplier
+	speed_up_timer = maxf(speed_up_timer, duration)
+	_update_status_color()
+
+func _update_hp_ui() -> void:
+	hp_progress_bar.value = current_hp*100/max(data.max_hp,1)

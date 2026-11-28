@@ -1,0 +1,206 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cq6uksdv3iuj1"]
+
+[ext_resource type="Script" uid="uid://df8jbem2nwe7l" path="res://scripts/custom_resources/level_data.gd" id="1_vdj4k"]
+[ext_resource type="Script" uid="uid://t327orvwtonh" path="res://scripts/custom_resources/wave_data.gd" id="2_neet4"]
+[ext_resource type="Script" uid="uid://cg5qc0k6ax4ft" path="res://scripts/custom_resources/sub_wave_data.gd" id="3_4hyd0"]
+[ext_resource type="Resource" uid="uid://bs7s1yjp0hj8s" path="res://resources/data/enemies/ufo_drone.tres" id="4_edfvi"]
+[ext_resource type="Resource" uid="uid://bs1w8s2wdk4wd" path="res://resources/data/enemies/ufo_scout.tres" id="5_de83y"]
+[ext_resource type="Resource" uid="uid://dtk3yi8wnkxa1" path="res://resources/data/enemies/ufo_soldier.tres" id="6_lvxgo"]
+[ext_resource type="Resource" uid="uid://bv162glh43yom" path="res://resources/data/enemies/ufo_speeder.tres" id="7_jcwe7"]
+[ext_resource type="Resource" uid="uid://dagm8b5dsyfj7" path="res://resources/data/enemies/ufo_tanker.tres" id="8_5lc0c"]
+[ext_resource type="Resource" uid="uid://0wh213lp75ro" path="res://resources/data/enemies/ufo_cruiser.tres" id="9_3astt"]
+[ext_resource type="Resource" uid="uid://cjxp05r30hlun" path="res://resources/data/enemies/ufo_mother_ship.tres" id="10_25nij"]
+
+[sub_resource type="Resource" id="Resource_05cki"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("4_edfvi")
+path_spawn_index = 1
+enemy_count = 3
+spawn_interval = 1.5
+delay_after_subwave = 3.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_s8iwc"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("4_edfvi")
+path_spawn_index = 1
+spawn_interval = 0.8
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_eqjd0"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("5_de83y")
+path_spawn_index = 2
+enemy_count = 3
+spawn_interval = 2.5
+delay_after_subwave = 5.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_fmaby"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("5_de83y")
+path_spawn_index = 2
+spawn_interval = 0.9
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_f3ndx"]
+script = ExtResource("2_neet4")
+sub_waves = Array[ExtResource("3_4hyd0")]([SubResource("Resource_05cki"), SubResource("Resource_s8iwc"), SubResource("Resource_eqjd0"), SubResource("Resource_fmaby")])
+metadata/_custom_type_script = "uid://t327orvwtonh"
+
+[sub_resource type="Resource" id="Resource_xj13a"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("4_edfvi")
+path_spawn_index = 1
+enemy_count = 10
+spawn_interval = 0.8
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_eqbbn"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("6_lvxgo")
+path_spawn_index = 1
+enemy_count = 10
+spawn_interval = 3.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_sf1gj"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("5_de83y")
+path_spawn_index = 2
+enemy_count = 10
+spawn_interval = 0.9
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_v12tc"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("7_jcwe7")
+path_spawn_index = 3
+enemy_count = 10
+delay_spawn_start_wave = 12.0
+spawn_interval = 3.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_arxfp"]
+script = ExtResource("2_neet4")
+sub_waves = Array[ExtResource("3_4hyd0")]([SubResource("Resource_xj13a"), SubResource("Resource_eqbbn"), SubResource("Resource_sf1gj"), SubResource("Resource_v12tc")])
+metadata/_custom_type_script = "uid://t327orvwtonh"
+
+[sub_resource type="Resource" id="Resource_nla4a"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("7_jcwe7")
+path_spawn_index = 3
+enemy_count = 8
+spawn_interval = 3.0
+delay_after_subwave = 6.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_7iy4v"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("7_jcwe7")
+path_spawn_index = 3
+enemy_count = 10
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_d01t2"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("6_lvxgo")
+enemy_count = 10
+spawn_interval = 1.3
+delay_after_subwave = 3.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_5q6qi"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("8_5lc0c")
+enemy_count = 10
+spawn_interval = 4.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_16sx6"]
+script = ExtResource("2_neet4")
+sub_waves = Array[ExtResource("3_4hyd0")]([SubResource("Resource_nla4a"), SubResource("Resource_7iy4v"), SubResource("Resource_d01t2"), SubResource("Resource_5q6qi")])
+metadata/_custom_type_script = "uid://t327orvwtonh"
+
+[sub_resource type="Resource" id="Resource_y3mal"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("7_jcwe7")
+path_spawn_index = 3
+enemy_count = 10
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_bnu4p"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("9_3astt")
+path_spawn_index = 2
+enemy_count = 8
+delay_spawn_start_wave = 12.0
+spawn_interval = 5.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_knndg"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("6_lvxgo")
+enemy_count = 10
+spawn_interval = 1.3
+delay_after_subwave = 3.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_adxmh"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("8_5lc0c")
+path_spawn_index = 1
+enemy_count = 10
+delay_spawn_start_wave = 16.0
+spawn_interval = 1.5
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_e5ixg"]
+script = ExtResource("2_neet4")
+sub_waves = Array[ExtResource("3_4hyd0")]([SubResource("Resource_y3mal"), SubResource("Resource_bnu4p"), SubResource("Resource_knndg"), SubResource("Resource_adxmh")])
+metadata/_custom_type_script = "uid://t327orvwtonh"
+
+[sub_resource type="Resource" id="Resource_ura7w"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("9_3astt")
+path_spawn_index = 2
+enemy_count = 8
+spawn_interval = 2.0
+delay_after_subwave = 4.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_ybrcg"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("7_jcwe7")
+path_spawn_index = 3
+enemy_count = 8
+delay_spawn_start_wave = 20.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_y5ko2"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("8_5lc0c")
+path_spawn_index = 1
+enemy_count = 8
+spawn_interval = 1.5
+delay_after_subwave = 3.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_ns1vg"]
+script = ExtResource("3_4hyd0")
+enemy_data = ExtResource("10_25nij")
+enemy_count = 1
+delay_spawn_start_wave = 15.0
+metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
+
+[sub_resource type="Resource" id="Resource_roqka"]
+script = ExtResource("2_neet4")
+sub_waves = Array[ExtResource("3_4hyd0")]([SubResource("Resource_ura7w"), SubResource("Resource_ybrcg"), SubResource("Resource_y5ko2"), SubResource("Resource_ns1vg")])
+metadata/_custom_type_script = "uid://t327orvwtonh"
+
+[resource]
+script = ExtResource("1_vdj4k")
+level_id = 3
+starting_gold = 300
+wave_configuration = Array[ExtResource("2_neet4")]([SubResource("Resource_f3ndx"), SubResource("Resource_arxfp"), SubResource("Resource_16sx6"), SubResource("Resource_e5ixg"), SubResource("Resource_roqka")])
+metadata/_custom_type_script = "uid://df8jbem2nwe7l"
