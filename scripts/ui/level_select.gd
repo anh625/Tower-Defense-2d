@@ -41,6 +41,7 @@ func refresh_level_buttons() -> void:
 func _update_single_level_ui(level_id: int, btn: Button, stars_lbl: Label) -> void:
 	var is_unlocked: bool = SaveManager.is_level_unlocked(level_id)
 	var stars: int = SaveManager.get_level_stars(level_id)
+	#print(is_unlocked, stars)
 	
 	if btn:
 		btn.disabled = not is_unlocked

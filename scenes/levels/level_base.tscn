@@ -204,6 +204,20 @@ scale = Vector2(0.1, 0.1)
 shortcut = SubResource("Shortcut_hwb15")
 texture_normal = ExtResource("14_osutr")
 
+[node name="FreezeCooldownOverlay" type="TextureProgressBar" parent="HUD" unique_id=985252042]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1273.0
+offset_top = 692.0
+offset_right = 1273.0
+offset_bottom = 692.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+step = 0.05
+fill_mode = 4
+
 [node name="SkillHUD" type="Control" parent="." unique_id=2123321251]
 layout_mode = 3
 anchors_preset = 15
@@ -285,17 +299,6 @@ offset_transform_enabled = true
 shortcut = SubResource("Shortcut_3iy5o")
 texture_normal = ExtResource("23_48lp4")
 stretch_mode = 0
-
-[node name="FreezeCooldownOverlay" type="TextureProgressBar" parent="SkillHUD/VBoxContainer/SkillsContainer/BtnFreeze" unique_id=985252042]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-step = 0.05
-fill_mode = 4
 
 [node name="FreezeTimerLabel" type="Label" parent="SkillHUD/VBoxContainer/SkillsContainer/BtnFreeze" unique_id=143413613]
 layout_mode = 1

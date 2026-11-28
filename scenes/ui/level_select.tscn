@@ -63,7 +63,7 @@ custom_minimum_size = Vector2(180, 140)
 layout_mode = 2
 text = "LEVEL 2"
 
-[node name="Stars1Label" type="Label" parent="LevelsContainer/VBoxContainer2" unique_id=1403224454]
+[node name="Stars2Label" type="Label" parent="LevelsContainer/VBoxContainer2" unique_id=1403224454]
 layout_mode = 2
 text = "☆ ☆ ☆"
 horizontal_alignment = 1

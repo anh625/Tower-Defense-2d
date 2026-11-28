@@ -194,7 +194,7 @@ func call_wave_early(time_delay: float = 1, time_left_next_wave: float = 0) -> v
 	
 	# Tính thưởng vàng gọi sớm dựa vào thời gian còn lại của Timer
 	var time_left: float = maxf(time_left_next_wave, wave_countdown_timer.time_left)
-	var early_bonus: int = int(time_left) # Ví dụ: mỗi giây dư được +2 vàng
+	var early_bonus: int = int(time_left/2) # Ví dụ: mỗi 2 giây dư được +1 vàng
 	current_golds += early_bonus
 	
 	#$GoldLabel.text = "Gold: " + str(current_golds)
@@ -255,6 +255,9 @@ func spawn_wave_routine(wave: WaveData) -> void:
 		sub_waves_paths[i].append(sub_wave)
 		
 	for i in range(enemy_paths.size()):
+		if sub_waves_paths[i].is_empty():
+			paths_spawned_count += 1
+			continue
 		_start_sub_wave(i, current_sub_waves_index_paths[i])
 
 ## Bắt đầu một tốp quái con (SubWave) theo chỉ số
@@ -275,8 +278,7 @@ func _start_sub_wave(path_inx:int, sub_idx: int) -> void:
 		return
 		
 	enemies_remaining_to_spawn_paths[path_inx] = current_sub_wave_paths[path_inx].enemy_count
-	get_tree().create_timer(current_sub_wave_paths[path_inx].\
-	delay_spawn_start_wave, false).timeout.connect(func():
+	get_tree().create_timer(current_sub_wave_paths[path_inx].delay_spawn_start_wave, false).timeout.connect(func():
 			if is_instance_valid(self):
 				_spawn_next_enemy_in_wave(path_inx)
 	)
@@ -319,6 +321,9 @@ func spawn_single_enemy(sub_wave: SubWaveData) -> void:
 	if not enemy_base_scene:
 		push_error("[Level] Chưa gán enemy_base_scene vào Node Level trên Inspector!")
 		return
+	if enemy_paths.is_empty():
+		push_error("[Level] Không tìm thấy Path2D nào trong màn chơi!")
+		return
 		
 	var enemy_instance = enemy_base_scene.instantiate() as Enemy
 	if not enemy_instance:
@@ -329,10 +334,20 @@ func spawn_single_enemy(sub_wave: SubWaveData) -> void:
 	else:
 		push_error("[Level] SubWaveData chưa được gán EnemyData (.tres)!")
 		
-	var target_path: Path2D = enemy_paths[sub_wave.path_spawn_index]
+	var path_idx: int = clampi(sub_wave.path_spawn_index, 0, enemy_paths.size() - 1)
+	var target_path: Path2D = enemy_paths[path_idx]
 	
-	if not enemy_paths.is_empty():
-		target_path = enemy_paths[sub_wave.path_spawn_index % enemy_paths.size()]
+	# Kiểm tra Curve2D trước khi add_child để tránh lỗi C++ curve.cpp:973
+	if not target_path.curve or target_path.curve.point_count < 2 or target_path.curve.get_baked_length() <= 0.0:
+		push_error("[Level] Lỗi đường đi tại node '%s' (path_spawn_index = %d): Curve rỗng hoặc dưới 2 điểm!" % [target_path.name, path_idx])
+		enemy_instance.queue_free()
+		return
+		
+	if target_path.curve.get_point_position(0).is_equal_approx(target_path.curve.get_point_position(1)):
+		push_error("[Level] Node '%s' (path_spawn_index = %d) bị trùng 2 điểm đầu tiên tại tọa độ %s!" % [target_path.name, path_idx, target_path.curve.get_point_position(0)])
+		enemy_instance.queue_free()
+		return
+		
 	target_path.add_child(enemy_instance)
 	
 	enemy_instance.died.connect(_on_enemy_died)
@@ -373,7 +388,7 @@ func _check_wave_completion() -> void:
 		
 		if current_wave < level_data.wave_configuration.size():
 			if wave_countdown_timer.time_left<=0 and is_fisrt_start_wave_countdown_in_wave:
-				start_wave_countdown(30.0)
+				start_wave_countdown(60.0)
 				#print("wave_countdown_timer:" + str(wave_countdown_timer.time_left))
 				early_wave_btn.visible = true
 				is_fisrt_start_wave_countdown_in_wave = false
