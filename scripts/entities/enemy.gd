@@ -12,6 +12,8 @@ var is_dead: bool = false
 var speed_multiplier: float = 1.0
 var freeze_timer: float = 0.0
 
+var fill_style := StyleBoxFlat.new()
+
 ## Hiệu ứng Phá Giáp từ Tháp Cung Level 3
 var armor_debuff: int = 0
 var armor_debuff_timer: float = 0.0
@@ -92,17 +94,14 @@ func _ready() -> void:
 			#print("Đã nạp sprite cho enemy")
 	else:
 		current_hp = 100
-	
-	# 1. Lấy StyleBoxFlat của phần Fill
-	var fill_style := hp_progress_bar.get_theme_stylebox("fill") as StyleBoxFlat
-	
-	# (Khuyên dùng) Nhân bản riêng để nếu nhiều quái (Enemy) dùng chung scene sẽ không bị đổi màu lây sang nhau
-	fill_style = fill_style.duplicate()
+	hp_progress_bar.max_value = data.max_hp
+	#print("current_hp: ", current_hp)
+	fill_style.set_corner_radius_all(100)
 	hp_progress_bar.add_theme_stylebox_override("fill", fill_style)
+	_update_hp_ui()
 	
 	min_hp = current_hp
 	hp_label.text = str(current_hp)
-	hp_progress_bar.value = 100
 	hit_armor_label.visible = false
 	hit_shield_label.visible = false
 	#hp_label.modulate = Color()
@@ -231,7 +230,7 @@ func _physics_process(delta: float) -> void:
 		activate_shield()
 	
 	if shield_break_timer > 0:
-		shield_break_timer -= 0
+		shield_break_timer -= delta
 		if shield_break_timer <= 0:
 			shield_break_timer = 0
 			#print("shield_break_timer end")
@@ -603,5 +602,32 @@ func speed_up(multiplier: float, duration: float) -> void:
 	speed_up_timer = maxf(speed_up_timer, duration)
 	_update_status_color()
 
+var tier: int = -1
+
+const HP_TIERS := [
+	# [màu nền, độ dày viền, màu viền]
+	[Color.CHARTREUSE, 1, Color.BLACK],      # Tier 0 (<= 100)
+	[Color.CYAN, 1, Color.BLACK],            # Tier 1 (<= 1000)
+	[Color.GOLD, 2, Color.BLACK],            # Tier 2 (<= 5000)
+	[Color.CRIMSON, 2, Color.BLACK],         # Tier 3 (<= 10000)
+	[Color.DARK_MAGENTA, 2, Color.AQUAMARINE] # Tier 4 (> 10000)
+]
+
 func _update_hp_ui() -> void:
-	hp_progress_bar.value = current_hp*100/max(data.max_hp,1)
+	hp_progress_bar.value = current_hp
+	
+	var new_tier: int
+	if current_hp <= 100: new_tier = 0
+	elif current_hp <= 1000: new_tier = 1
+	elif current_hp <= 5000: new_tier = 2
+	elif current_hp <= 10000: new_tier = 3
+	else: new_tier = 4
+	
+	if new_tier == tier:
+		return # Thoát hàm ngay lập tức nếu không đổi mốc
+		
+	tier = new_tier
+	var style_data: Array = HP_TIERS[tier]
+	fill_style.bg_color = style_data[0]
+	fill_style.set_border_width_all(style_data[1])
+	fill_style.border_color = style_data[2]
