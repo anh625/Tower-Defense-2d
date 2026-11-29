@@ -685,8 +685,8 @@ func get_status_icon(icon_name: String) -> AtlasTexture:
 	atlas.region = Rect2(col * cell_w + 2, row * cell_h + 2, cell_w - 4, cell_h - 4)
 	return atlas
 
-@onready var debuff_row: HBoxContainer = find_child("DebuffRow", true, false)
-@onready var buff_row: HBoxContainer = find_child("BuffRow", true, false)
+@onready var debuff_row: GridContainer = find_child("DebuffRow", true, false)
+@onready var buff_row: GridContainer = find_child("BuffRow", true, false)
 
 #var _active_icons: Dictionary = {} # Lưu { "tên_hiệu_ứng": TextureRect }
 
@@ -730,7 +730,7 @@ func _sync_status_icons() -> void:
 	_update_icon_container(debuff_row, current_debuffs)
 	_update_icon_container(buff_row, current_buffs)
 
-func _update_icon_container(container: HBoxContainer, target_list: Array[String]) -> void:
+func _update_icon_container(container: GridContainer, target_list: Array[String]) -> void:
 	if not container:
 		return
 	# Xóa icon đã hết hạn
@@ -744,7 +744,7 @@ func _update_icon_container(container: HBoxContainer, target_list: Array[String]
 			icon.name = effect_name
 			icon.texture = get_status_icon(effect_name)
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			icon.custom_minimum_size = Vector2(30, 30)
+			icon.custom_minimum_size = Vector2(25, 25)
 			icon.pivot_offset = Vector2(7.5, 7.5)
 			container.add_child(icon)
 			
