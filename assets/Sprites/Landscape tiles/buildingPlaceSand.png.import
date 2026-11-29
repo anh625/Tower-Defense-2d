@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccunbv6hbxqyi"
-path="res://.godot/imported/buildingPlaceSand.png-9aeb32a15575932119ebf22664ce09b8.ctex"
+path="res://.godot/imported/buildingPlaceSand.png-c4ce00e34dd6f444cbcaac3ace27d063.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Landscape tiles/buildingPlaceSand.png"
-dest_files=["res://.godot/imported/buildingPlaceSand.png-9aeb32a15575932119ebf22664ce09b8.ctex"]
+source_file="res://assets/sprites/Landscape tiles/buildingPlaceSand.png"
+dest_files=["res://.godot/imported/buildingPlaceSand.png-c4ce00e34dd6f444cbcaac3ace27d063.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://caqh6qq5518d0"
-path="res://.godot/imported/UFO(3).png-1769c795fb27b2a16ec4ce5b438e5368.ctex"
+path="res://.godot/imported/UFO(3).png-d17571a795344e7876e77a1fa9b4f48a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/UFO/UFO(3).png"
-dest_files=["res://.godot/imported/UFO(3).png-1769c795fb27b2a16ec4ce5b438e5368.ctex"]
+source_file="res://assets/sprites/UFO/UFO(3).png"
+dest_files=["res://.godot/imported/UFO(3).png-d17571a795344e7876e77a1fa9b4f48a.ctex"]
 
 [params]
 

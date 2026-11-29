@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://21vd38h0kica"
-path="res://.godot/imported/crystal(3).png-8fc602557a185b2a7d4479a84033e1ea.ctex"
+path="res://.godot/imported/crystal(3).png-5bf29ac2ffff0a7b4c28a490a9186b7b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/crystal(3).png"
-dest_files=["res://.godot/imported/crystal(3).png-8fc602557a185b2a7d4479a84033e1ea.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/crystal(3).png"
+dest_files=["res://.godot/imported/crystal(3).png-5bf29ac2ffff0a7b4c28a490a9186b7b.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cy15bpc8ple8d"
-path="res://.godot/imported/road_desert(5).png-21fec24657a16e7931b4e657dc146636.ctex"
+path="res://.godot/imported/road_desert(5).png-f4cf2c511ecc4050ab13e81feeddb584.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Road tiles/Desert biome/road_desert(5).png"
-dest_files=["res://.godot/imported/road_desert(5).png-21fec24657a16e7931b4e657dc146636.ctex"]
+source_file="res://assets/sprites/Road tiles/Desert biome/road_desert(5).png"
+dest_files=["res://.godot/imported/road_desert(5).png-f4cf2c511ecc4050ab13e81feeddb584.ctex"]
 
 [params]
 

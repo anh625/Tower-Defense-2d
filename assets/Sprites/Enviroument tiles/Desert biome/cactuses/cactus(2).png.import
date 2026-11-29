@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7nnxuofjvxxu"
-path="res://.godot/imported/cactus(2).png-9f6b6ddf4e7ecef93772d66dbe69e424.ctex"
+path="res://.godot/imported/cactus(2).png-cff295fd455606d95e848a1e6d0b4b6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/Desert biome/cactuses/cactus(2).png"
-dest_files=["res://.godot/imported/cactus(2).png-9f6b6ddf4e7ecef93772d66dbe69e424.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/Desert biome/cactuses/cactus(2).png"
+dest_files=["res://.godot/imported/cactus(2).png-cff295fd455606d95e848a1e6d0b4b6c.ctex"]
 
 [params]
 

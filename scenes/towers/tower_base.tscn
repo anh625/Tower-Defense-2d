@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhstpsu7cecsv"]
 
 [ext_resource type="Script" uid="uid://chwwakecpshat" path="res://scripts/entities/tower.gd" id="1_7bev0"]
-[ext_resource type="Texture2D" uid="uid://cs6v6u1lp6jo6" path="res://assets/Sprites/Towers/Archer/archer_level_3.png" id="2_lrm7d"]
+[ext_resource type="Texture2D" uid="uid://cs6v6u1lp6jo6" path="res://assets/sprites/Towers/Archer/archer_level_3.png" id="2_lrm7d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ioey5"]
 

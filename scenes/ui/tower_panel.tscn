@@ -4,9 +4,9 @@
 [ext_resource type="Resource" uid="uid://cmm7a7mw2gpg7" path="res://resources/data/towers/tower_archer.tres" id="2_0eria"]
 [ext_resource type="Resource" uid="uid://vurgo4u3xucw" path="res://resources/data/towers/tower_wizard.tres" id="3_op40x"]
 [ext_resource type="Resource" uid="uid://b5leh120jgaum" path="res://resources/data/towers/tower_barrack.tres" id="4_11vm8"]
-[ext_resource type="Texture2D" uid="uid://dhbk6a66xrwmm" path="res://assets/Sprites/Towers/Archer/archer_level_1.png" id="5_rllod"]
-[ext_resource type="Texture2D" uid="uid://uxnv4o35r0rx" path="res://assets/Sprites/Towers/Wizard/wizard_level_1.png" id="6_m24vw"]
-[ext_resource type="Texture2D" uid="uid://4qgdmsmaowal" path="res://assets/Sprites/Towers/Barrack/barrack_level_1 (1).png" id="7_0ya1t"]
+[ext_resource type="Texture2D" uid="uid://dhbk6a66xrwmm" path="res://assets/sprites/Towers/Archer/archer_level_1.png" id="5_rllod"]
+[ext_resource type="Texture2D" uid="uid://uxnv4o35r0rx" path="res://assets/sprites/Towers/Wizard/wizard_level_1.png" id="6_m24vw"]
+[ext_resource type="Texture2D" uid="uid://4qgdmsmaowal" path="res://assets/sprites/Towers/Barrack/barrack_level_1 (1).png" id="7_0ya1t"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_1vve2"]
 action = &"number_1"

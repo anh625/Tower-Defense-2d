@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdpi5eymqd1p0"
-path="res://.godot/imported/buildingPlaceSnow.png-8be8597add26f70d038d5cd527b4f732.ctex"
+path="res://.godot/imported/buildingPlaceSnow.png-80ef8116f215d8fb3b7cf36f29a453d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Landscape tiles/buildingPlaceSnow.png"
-dest_files=["res://.godot/imported/buildingPlaceSnow.png-8be8597add26f70d038d5cd527b4f732.ctex"]
+source_file="res://assets/sprites/Landscape tiles/buildingPlaceSnow.png"
+dest_files=["res://.godot/imported/buildingPlaceSnow.png-80ef8116f215d8fb3b7cf36f29a453d6.ctex"]
 
 [params]
 

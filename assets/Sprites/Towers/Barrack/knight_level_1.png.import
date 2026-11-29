@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4dkvd2qkomsy"
-path="res://.godot/imported/knight_level_1.png-85efc4420d74e7cd6b87c24b3461fcf4.ctex"
+path="res://.godot/imported/knight_level_1.png-6aa52ba9a183bb1510af7c264f785afd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Towers/Barrack/knight_level_1.png"
-dest_files=["res://.godot/imported/knight_level_1.png-85efc4420d74e7cd6b87c24b3461fcf4.ctex"]
+source_file="res://assets/sprites/Towers/Barrack/knight_level_1.png"
+dest_files=["res://.godot/imported/knight_level_1.png-6aa52ba9a183bb1510af7c264f785afd.ctex"]
 
 [params]
 

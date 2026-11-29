@@ -12,8 +12,6 @@ var is_dead: bool = false
 var speed_multiplier: float = 1.0
 var freeze_timer: float = 0.0
 
-var fill_style := StyleBoxFlat.new()
-
 ## Hiệu ứng Phá Giáp từ Tháp Cung Level 3
 var armor_debuff: int = 0
 var armor_debuff_timer: float = 0.0
@@ -79,9 +77,13 @@ const EXPLOSION_FX_PATH: String = "res://scenes/effects/explosion_fx.tscn"
 @onready var hit_armor_label: Label = find_child("HitArmorLabel", true, false) as Label
 @onready var hit_shield_label: Label = find_child("HitShieldLabel", true, false) as Label
 @onready var hp_progress_bar: ProgressBar = find_child("HpProgressBar", true, false) as ProgressBar
+@onready var hit_shield_badge: TextureRect = find_child("HitShieldBadge", true, false) as TextureRect
+@onready var hit_armor_badge: TextureRect = find_child("HitArmorBadge", true, false) as TextureRect
 
 
 var min_hp: int
+var fill_style := StyleBoxFlat.new()
+var bg_style := StyleBoxFlat.new()
 
 func _ready() -> void:
 	add_to_group("enemies")
@@ -96,14 +98,20 @@ func _ready() -> void:
 		current_hp = 100
 	hp_progress_bar.max_value = data.max_hp
 	#print("current_hp: ", current_hp)
+	hit_armor_badge.modulate.a = 0.0
+	hit_shield_badge.modulate.a = 0.0
+	
 	fill_style.set_corner_radius_all(100)
+	bg_style.set_corner_radius_all(100)
+	bg_style.bg_color = Color(0,0,0,0.5)
 	hp_progress_bar.add_theme_stylebox_override("fill", fill_style)
+	hp_progress_bar.add_theme_stylebox_override("background", bg_style)
 	_update_hp_ui()
 	
 	min_hp = current_hp
 	hp_label.text = str(current_hp)
-	hit_armor_label.visible = false
-	hit_shield_label.visible = false
+	#hit_armor_label.visible = false
+	#hit_shield_label.visible = false
 	#hp_label.modulate = Color()
 	
 	#Kiểm tra xem có skill miễn thương không?
@@ -122,6 +130,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+		
+	_sync_status_icons()
 	#========================================
 	#Debuff quái
 	#========================================
@@ -426,7 +436,7 @@ func apply_hit_armor(duration: float = 1) -> void:
 		
 	if hit_armor <= 0:
 		hit_armor = data.armor
-		hit_armor_label.visible = true
+		hit_armor_badge.modulate.a = 1.0
 		hit_armor_label.text = str(hit_armor)
 	hit_armor_timer = duration
 	#print("apply_hit_armor")
@@ -435,7 +445,7 @@ func apply_hit_armor(duration: float = 1) -> void:
 func cancel_hit_armor() -> void:
 	hit_armor = 0
 	hit_armor_timer = 0
-	hit_armor_label.visible = false
+	hit_armor_badge.modulate.a = 0.0
 	#print("cancel_hit_armor")
 	_update_status_color()
 
@@ -444,7 +454,8 @@ func apply_armor_break_debuff(duration: float = 5) -> void:
 	if is_dead:
 		return
 	#print("apply_armor_break_debuff")
-	hit_armor_label.visible = false
+	#hit_armor_label.visible = false
+	hit_armor_badge.modulate.a = 0.0
 	var multipliar: float = float(data.armor)/100
 	armor_break_vuln = multipliar
 	armor_break_timer = duration
@@ -500,7 +511,8 @@ func activate_shield() -> void:
 	if is_hit_shield_ready:
 		is_hit_shield_ready = false
 		hit_shield = max(0, data.hit_shield)
-		hit_shield_label.visible = true
+		#hit_shield_label.visible = true
+		hit_shield_badge.modulate.a = 1.0
 		hit_shield_label.text = str(hit_shield)
 		is_immortal = true
 		is_slow_immunity = data.slow_immunity
@@ -510,7 +522,8 @@ func activate_shield() -> void:
 #Phá khiên
 func break_shield(duration: float = data.break_shield_duration) -> void:
 	#print("break_shield: ", duration, "s")
-	hit_shield_label.visible = false
+	#hit_shield_label.visible = false
+	hit_shield_badge.modulate.a = 0.0
 	is_immortal = false
 	hit_shield_cd = maxf(data.hit_shield_skill_cd, duration*2)
 	shield_break_vuln = 0.5
@@ -607,10 +620,10 @@ var tier: int = -1
 const HP_TIERS := [
 	# [màu nền, độ dày viền, màu viền]
 	[Color.CHARTREUSE, 1, Color.BLACK],      # Tier 0 (<= 100)
-	[Color.CYAN, 1, Color.BLACK],            # Tier 1 (<= 1000)
+	[Color.CYAN, 2, Color.BLACK],            # Tier 1 (<= 1000)
 	[Color.GOLD, 2, Color.BLACK],            # Tier 2 (<= 5000)
-	[Color.CRIMSON, 2, Color.BLACK],         # Tier 3 (<= 10000)
-	[Color.DARK_MAGENTA, 2, Color.AQUAMARINE] # Tier 4 (> 10000)
+	[Color.CRIMSON, 4, Color.BLACK],         # Tier 3 (<= 10000)
+	[Color.DARK_MAGENTA, 4, Color.AQUAMARINE] # Tier 4 (> 10000)
 ]
 
 func _update_hp_ui() -> void:
@@ -631,3 +644,110 @@ func _update_hp_ui() -> void:
 	fill_style.bg_color = style_data[0]
 	fill_style.set_border_width_all(style_data[1])
 	fill_style.border_color = style_data[2]
+
+# Tải sheet gốc
+const STATUS_SHEET: Texture2D = preload("res://assets/sprites/ui/status_icons_sheet.png")
+const GRID_COLS: int = 4
+const GRID_ROWS: int = 4
+
+# Ánh xạ tên hiệu ứng -> vị trí ô trên lưới 4x4 (tính từ trái sang phải, trên xuống dưới)
+const ICON_INDEX: Dictionary = {
+	"slow": 0,              # Hàng 1 - Cột 1: Làm chậm
+	"stun": 1,              # Hàng 1 - Cột 2: Choáng
+	"hit_armor": 2,         # Hàng 1 - Cột 3: Điểm yếu giáp
+	"armor_break": 3,       # Hàng 1 - Cột 4: Vỡ giáp
+	"shield_break": 4,      # Hàng 2 - Cột 1: Vỡ khiên
+	"burn": 5,              # Hàng 2 - Cột 2: Đốt máu Tinh Vân
+	"heal_reduction": 6,    # Hàng 2 - Cột 3: Giảm hồi máu
+	"hit_shield": 7,        # Hàng 2 - Cột 4: Khiên chặn đòn
+	"immortal": 8,          # Hàng 3 - Cột 1: Bất tử
+	"ultra_regen": 9,       # Hàng 3 - Cột 2: Siêu hồi phục
+	"speed_up": 10,         # Hàng 3 - Cột 3: Tăng tốc
+	"cc_immune": 11,        # Hàng 3 - Cột 4: Miễn khống chế (tổng hợp)
+	"armor_immune": 12,     # Hàng 4 - Cột 1: Miễn phá giáp
+	"slow_immune": 13,      # Hàng 4 - Cột 2: Miễn chậm
+	"stun_immune": 14       # Hàng 4 - Cột 3: Miễn choáng
+}
+
+func get_status_icon(icon_name: String) -> AtlasTexture:
+	if not ICON_INDEX.has(icon_name):
+		return null
+	
+	var idx: int = ICON_INDEX[icon_name]
+	var col: int = idx % GRID_COLS
+	var row: int = int(float(idx) / GRID_COLS)
+	var cell_w: float = float(STATUS_SHEET.get_width()) / GRID_COLS
+	var cell_h: float = float(STATUS_SHEET.get_height()) / GRID_ROWS
+	
+	var atlas := AtlasTexture.new()
+	atlas.atlas = STATUS_SHEET
+	# Thu hẹp vùng cắt vào trong 2px mỗi cạnh (margin) để tránh lem viền ô bên cạnh
+	atlas.region = Rect2(col * cell_w + 2, row * cell_h + 2, cell_w - 4, cell_h - 4)
+	return atlas
+
+@onready var debuff_row: HBoxContainer = find_child("DebuffRow", true, false)
+@onready var buff_row: HBoxContainer = find_child("BuffRow", true, false)
+
+#var _active_icons: Dictionary = {} # Lưu { "tên_hiệu_ứng": TextureRect }
+
+func _sync_status_icons() -> void:
+	# 1. Xác định danh sách Debuff đang hoạt động
+	var current_debuffs: Array[String] = []
+	if freeze_timer > 0.0:
+		if speed_multiplier <= 0.05:
+			current_debuffs.append("stun")
+		else:
+			current_debuffs.append("slow")
+	if armor_break_timer > 0.0:
+		current_debuffs.append("armor_break")
+	if shield_break_timer > 0.0:
+		current_debuffs.append("shield_break")
+	if burn_timer > 0.0:
+		current_debuffs.append("burn")
+	if heal_reduction_timer > 0.0:
+		current_debuffs.append("heal_reduction")
+
+	# 2. Xác định danh sách Buff đang hoạt động
+	var current_buffs: Array[String] = []
+	if is_immortal and hit_shield <= 0:
+		current_buffs.append("immortal")
+	if ultra_regeneration_timer > 0.0:
+		current_buffs.append("ultra_regen")
+	if speed_up_timer > 0.0:
+		current_buffs.append("speed_up")
+	if is_armor_break_immunity:
+		current_buffs.append("armor_immune")
+	
+	# Gộp hiển thị miễn nhiễm thông minh
+	if is_stun_immunity and is_slow_immunity:
+		current_buffs.append("cc_immune")
+	else:
+		if is_slow_immunity:
+			current_buffs.append("slow_immune")
+		if is_stun_immunity:
+			current_buffs.append("stun_immune")
+
+	_update_icon_container(debuff_row, current_debuffs)
+	_update_icon_container(buff_row, current_buffs)
+
+func _update_icon_container(container: HBoxContainer, target_list: Array[String]) -> void:
+	if not container:
+		return
+	# Xóa icon đã hết hạn
+	for child in container.get_children():
+		if not target_list.has(child.name):
+			child.queue_free()
+	# Thêm icon mới xuất hiện kèm hiệu ứng Pop-in
+	for effect_name in target_list:
+		if not container.has_node(effect_name):
+			var icon := TextureRect.new()
+			icon.name = effect_name
+			icon.texture = get_status_icon(effect_name)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.custom_minimum_size = Vector2(30, 30)
+			icon.pivot_offset = Vector2(7.5, 7.5)
+			container.add_child(icon)
+			
+			icon.scale = Vector2(1.5, 1.5)
+			var tw := create_tween()
+			tw.tween_property(icon, "scale", Vector2.ONE, 0.15)
