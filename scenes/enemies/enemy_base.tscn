@@ -53,14 +53,17 @@ grow_vertical = 0
 theme_override_constants/separation = -5
 alignment = 1
 
-[node name="DebuffRow" type="HBoxContainer" parent="StatusBarContainer" unique_id=508665347]
+[node name="DebuffRow" type="GridContainer" parent="StatusBarContainer" unique_id=1970730661]
 custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
-theme_override_constants/separation = 2
-alignment = 1
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 3
 
 [node name="HealthRow" type="HBoxContainer" parent="StatusBarContainer" unique_id=726165067]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 40)
 custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -128,11 +131,14 @@ text = "30"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BuffRow" type="HBoxContainer" parent="StatusBarContainer" unique_id=1837795285]
-custom_maximum_size = Vector2(-1, 30)
+[node name="BuffRow" type="GridContainer" parent="StatusBarContainer" unique_id=152929913]
+propagate_maximum_size = false
 layout_mode = 2
-theme_override_constants/separation = 2
-alignment = 1
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 3
 
 [node name="HpEnemy" type="Label" parent="StatusBarContainer" unique_id=966078084]
 visible = false
