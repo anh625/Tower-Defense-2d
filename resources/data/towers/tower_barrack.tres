@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://p27qtrbjcp6i" path="res://scenes/projectiles/sword.tscn" id="1_3lsxa"]
 [ext_resource type="Script" uid="uid://cf8dlb05wx22d" path="res://scripts/custom_resources/tower_data.gd" id="1_l75o3"]
-[ext_resource type="Texture2D" uid="uid://4qgdmsmaowal" path="res://assets/Sprites/Towers/Barrack/barrack_level_1 (1).png" id="3_qs41s"]
-[ext_resource type="Texture2D" uid="uid://ppqh1hcwitwe" path="res://assets/Sprites/Towers/Barrack/barrack_level_2 (1).png" id="4_fr7eg"]
-[ext_resource type="Texture2D" uid="uid://d28qfchsxbxpp" path="res://assets/Sprites/Towers/Barrack/barrack_level_3 (1).png" id="5_70pr7"]
-[ext_resource type="Texture2D" uid="uid://d4dkvd2qkomsy" path="res://assets/Sprites/Towers/Barrack/knight_level_1.png" id="6_q0ffq"]
-[ext_resource type="Texture2D" uid="uid://xhgd4nhfmtnu" path="res://assets/Sprites/Towers/Barrack/knight_level_2.png" id="7_lwnhp"]
-[ext_resource type="Texture2D" uid="uid://4b8r41nbasom" path="res://assets/Sprites/Towers/Barrack/knight_level_3.png" id="8_ayadm"]
+[ext_resource type="Texture2D" uid="uid://4qgdmsmaowal" path="res://assets/sprites/Towers/Barrack/barrack_level_1 (1).png" id="3_qs41s"]
+[ext_resource type="Texture2D" uid="uid://ppqh1hcwitwe" path="res://assets/sprites/Towers/Barrack/barrack_level_2 (1).png" id="4_fr7eg"]
+[ext_resource type="Texture2D" uid="uid://d28qfchsxbxpp" path="res://assets/sprites/Towers/Barrack/barrack_level_3 (1).png" id="5_70pr7"]
+[ext_resource type="Texture2D" uid="uid://d4dkvd2qkomsy" path="res://assets/sprites/Towers/Barrack/knight_level_1.png" id="6_q0ffq"]
+[ext_resource type="Texture2D" uid="uid://xhgd4nhfmtnu" path="res://assets/sprites/Towers/Barrack/knight_level_2.png" id="7_lwnhp"]
+[ext_resource type="Texture2D" uid="uid://4b8r41nbasom" path="res://assets/sprites/Towers/Barrack/knight_level_3.png" id="8_ayadm"]
 
 [resource]
 script = ExtResource("1_l75o3")

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnj5fywi142nn"
-path="res://.godot/imported/stone(1).png-ad6c567c83bda0f5287ad634d21d7c08.ctex"
+path="res://.godot/imported/stone(1).png-a4f612023ba768b2b4407871d90e79f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/Spring biome/stones/stone(1).png"
-dest_files=["res://.godot/imported/stone(1).png-ad6c567c83bda0f5287ad634d21d7c08.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/Spring biome/stones/stone(1).png"
+dest_files=["res://.godot/imported/stone(1).png-a4f612023ba768b2b4407871d90e79f9.ctex"]
 
 [params]
 

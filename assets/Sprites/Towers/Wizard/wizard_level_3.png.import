@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjohj4k52puly"
-path="res://.godot/imported/wizard_level_3.png-978452de1af852999bdfd3c3bb09f582.ctex"
+path="res://.godot/imported/wizard_level_3.png-fc916770c95fd0a2b1fd2966d9005b4c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Towers/Wizard/wizard_level_3.png"
-dest_files=["res://.godot/imported/wizard_level_3.png-978452de1af852999bdfd3c3bb09f582.ctex"]
+source_file="res://assets/sprites/Towers/Wizard/wizard_level_3.png"
+dest_files=["res://.godot/imported/wizard_level_3.png-fc916770c95fd0a2b1fd2966d9005b4c.ctex"]
 
 [params]
 

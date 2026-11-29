@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cibq2k60dtwlg"
-path="res://.godot/imported/barrack_level_1 (2).png-2896f712135f63aecd610fe3812d6ed2.ctex"
+path="res://.godot/imported/barrack_level_1 (2).png-e79df358156f791a82f80f49cb7029e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Towers/Barrack/barrack_level_1 (2).png"
-dest_files=["res://.godot/imported/barrack_level_1 (2).png-2896f712135f63aecd610fe3812d6ed2.ctex"]
+source_file="res://assets/sprites/Towers/Barrack/barrack_level_1 (2).png"
+dest_files=["res://.godot/imported/barrack_level_1 (2).png-e79df358156f791a82f80f49cb7029e5.ctex"]
 
 [params]
 

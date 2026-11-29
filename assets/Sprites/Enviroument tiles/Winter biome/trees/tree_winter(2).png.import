@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mfktpun37p67"
-path="res://.godot/imported/tree_winter(2).png-879917958ddff8bb51d4dc294d2d0b8d.ctex"
+path="res://.godot/imported/tree_winter(2).png-c6ef40e87b3aba3cf30d60f0f3db9bd3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/Winter biome/trees/tree_winter(2).png"
-dest_files=["res://.godot/imported/tree_winter(2).png-879917958ddff8bb51d4dc294d2d0b8d.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/Winter biome/trees/tree_winter(2).png"
+dest_files=["res://.godot/imported/tree_winter(2).png-c6ef40e87b3aba3cf30d60f0f3db9bd3.ctex"]
 
 [params]
 

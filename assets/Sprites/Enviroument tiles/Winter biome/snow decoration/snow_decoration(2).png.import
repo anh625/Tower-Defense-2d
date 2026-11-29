@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diuqi7rofnvsl"
-path="res://.godot/imported/snow_decoration(2).png-442b873b71c558aef7902499e209e9be.ctex"
+path="res://.godot/imported/snow_decoration(2).png-aec182a9813d62c99212dd3c56cc6237.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/Winter biome/snow decoration/snow_decoration(2).png"
-dest_files=["res://.godot/imported/snow_decoration(2).png-442b873b71c558aef7902499e209e9be.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/Winter biome/snow decoration/snow_decoration(2).png"
+dest_files=["res://.godot/imported/snow_decoration(2).png-aec182a9813d62c99212dd3c56cc6237.ctex"]
 
 [params]
 

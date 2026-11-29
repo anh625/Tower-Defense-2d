@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chwwakecpshat" path="res://scripts/entities/tower.gd" id="1_c4l56"]
 [ext_resource type="Resource" uid="uid://cmm7a7mw2gpg7" path="res://resources/data/towers/tower_archer.tres" id="2_387bw"]
-[ext_resource type="Texture2D" uid="uid://dhbk6a66xrwmm" path="res://assets/Sprites/Towers/Archer/archer_level_1.png" id="3_pc3b1"]
+[ext_resource type="Texture2D" uid="uid://dhbk6a66xrwmm" path="res://assets/sprites/Towers/Archer/archer_level_1.png" id="3_pc3b1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pc3b1"]
 

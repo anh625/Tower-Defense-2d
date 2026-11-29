@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://v8y17p71mbte"
-path="res://.godot/imported/road_spring(12).png-03b0e58beaa611a9b1226a4b558e3637.ctex"
+path="res://.godot/imported/road_spring(12).png-7057e44c9c668a47ee6315d370492e3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Road tiles/Spring biome/road_spring(12).png"
-dest_files=["res://.godot/imported/road_spring(12).png-03b0e58beaa611a9b1226a4b558e3637.ctex"]
+source_file="res://assets/sprites/Road tiles/Spring biome/road_spring(12).png"
+dest_files=["res://.godot/imported/road_spring(12).png-7057e44c9c668a47ee6315d370492e3a.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4ha23pl7uufo"
-path="res://.godot/imported/sand_decoration(8).png-a50ca9d1a2a4d447d169598b398f3ba0.ctex"
+path="res://.godot/imported/sand_decoration(8).png-794c1ef10ab8a38254b11006bc09e2cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(8).png"
-dest_files=["res://.godot/imported/sand_decoration(8).png-a50ca9d1a2a4d447d169598b398f3ba0.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(8).png"
+dest_files=["res://.godot/imported/sand_decoration(8).png-794c1ef10ab8a38254b11006bc09e2cd.ctex"]
 
 [params]
 

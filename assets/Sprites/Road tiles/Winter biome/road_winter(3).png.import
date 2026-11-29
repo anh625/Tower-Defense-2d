@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://burual48g05hj"
-path="res://.godot/imported/road_winter(3).png-e87b67741286cf93e47acf818aacedbe.ctex"
+path="res://.godot/imported/road_winter(3).png-bf217a162fe414d6aa3710958a5e3d88.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Road tiles/Winter biome/road_winter(3).png"
-dest_files=["res://.godot/imported/road_winter(3).png-e87b67741286cf93e47acf818aacedbe.ctex"]
+source_file="res://assets/sprites/Road tiles/Winter biome/road_winter(3).png"
+dest_files=["res://.godot/imported/road_winter(3).png-bf217a162fe414d6aa3710958a5e3d88.ctex"]
 
 [params]
 

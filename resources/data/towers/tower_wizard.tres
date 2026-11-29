@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cf8dlb05wx22d" path="res://scripts/custom_resources/tower_data.gd" id="1_1pud5"]
 [ext_resource type="PackedScene" uid="uid://qer11qxcnf2h" path="res://scenes/projectiles/wizard_bullet.tscn" id="1_3hnfd"]
-[ext_resource type="Texture2D" uid="uid://uxnv4o35r0rx" path="res://assets/Sprites/Towers/Wizard/wizard_level_1.png" id="3_7vt1i"]
-[ext_resource type="Texture2D" uid="uid://b1h4moe6sbwne" path="res://assets/Sprites/Towers/Wizard/wizard_level_2.png" id="4_kslm2"]
-[ext_resource type="Texture2D" uid="uid://cjohj4k52puly" path="res://assets/Sprites/Towers/Wizard/wizard_level_3.png" id="5_yi3md"]
+[ext_resource type="Texture2D" uid="uid://uxnv4o35r0rx" path="res://assets/sprites/Towers/Wizard/wizard_level_1.png" id="3_7vt1i"]
+[ext_resource type="Texture2D" uid="uid://b1h4moe6sbwne" path="res://assets/sprites/Towers/Wizard/wizard_level_2.png" id="4_kslm2"]
+[ext_resource type="Texture2D" uid="uid://cjohj4k52puly" path="res://assets/sprites/Towers/Wizard/wizard_level_3.png" id="5_yi3md"]
 
 [resource]
 script = ExtResource("1_1pud5")

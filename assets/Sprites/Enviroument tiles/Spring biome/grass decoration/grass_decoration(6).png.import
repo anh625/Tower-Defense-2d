@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkfl6iprp8mbg"
-path="res://.godot/imported/grass_decoration(6).png-0b64ce66055c9d8536d32466e1650c68.ctex"
+path="res://.godot/imported/grass_decoration(6).png-28ba057c599d7c6e1ccdfd7b13eb4a75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Enviroument tiles/Spring biome/grass decoration/grass_decoration(6).png"
-dest_files=["res://.godot/imported/grass_decoration(6).png-0b64ce66055c9d8536d32466e1650c68.ctex"]
+source_file="res://assets/sprites/Enviroument tiles/Spring biome/grass decoration/grass_decoration(6).png"
+dest_files=["res://.godot/imported/grass_decoration(6).png-28ba057c599d7c6e1ccdfd7b13eb4a75.ctex"]
 
 [params]
 

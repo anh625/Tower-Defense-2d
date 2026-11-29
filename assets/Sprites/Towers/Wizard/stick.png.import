@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm82ioe3cf1kp"
-path="res://.godot/imported/stick.png-9a9a8b088ca239a9f1ab90bb0458dd7e.ctex"
+path="res://.godot/imported/stick.png-fc8e7eacddeb364ca1dec66159c8bbfb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Towers/Wizard/stick.png"
-dest_files=["res://.godot/imported/stick.png-9a9a8b088ca239a9f1ab90bb0458dd7e.ctex"]
+source_file="res://assets/sprites/Towers/Wizard/stick.png"
+dest_files=["res://.godot/imported/stick.png-fc8e7eacddeb364ca1dec66159c8bbfb.ctex"]
 
 [params]
 

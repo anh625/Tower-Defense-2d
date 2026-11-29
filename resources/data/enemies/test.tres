@@ -1,14 +1,18 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://df1tp6hdsxxmj"]
 
 [ext_resource type="Script" uid="uid://bi3inxdbbfsvx" path="res://scripts/custom_resources/enemy_data.gd" id="1_mhluo"]
-[ext_resource type="Texture2D" uid="uid://b3jr11h5dqxxy" path="res://assets/Sprites/UFO/UFO(1).png" id="2_ctqt6"]
+[ext_resource type="Texture2D" uid="uid://b3jr11h5dqxxy" path="res://assets/sprites/UFO/UFO(1).png" id="2_mhluo"]
 
 [resource]
 script = ExtResource("1_mhluo")
 enemy_id = "ufo_scout"
 enemy_name = "UFO Scout"
-sprite_texture = ExtResource("2_ctqt6")
+sprite_texture = ExtResource("2_mhluo")
 max_hp = 15000
+armor = 15
 move_speed = 18.0
+has_immortal_skill = true
+immortal_skill_cd = 3.0
+has_rest_skill = true
 rest_skill_cd = 10.0
 metadata/_custom_type_script = "uid://bi3inxdbbfsvx"

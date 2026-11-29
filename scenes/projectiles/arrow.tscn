@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0y00ajjkbifd"]
 
 [ext_resource type="PackedScene" uid="uid://dka505het7hvp" path="res://scenes/projectiles/projectile_base.tscn" id="1_iyfe7"]
-[ext_resource type="Texture2D" uid="uid://bawhf7rie1yto" path="res://assets/Sprites/Towers/Archer/arrow.png" id="2_m2i7i"]
+[ext_resource type="Texture2D" uid="uid://bawhf7rie1yto" path="res://assets/sprites/Towers/Archer/arrow.png" id="2_m2i7i"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m2i7i"]
 radius = 12.499999

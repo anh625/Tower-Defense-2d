@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qer11qxcnf2h"]
 
 [ext_resource type="PackedScene" uid="uid://dka505het7hvp" path="res://scenes/projectiles/projectile_base.tscn" id="1_kdjpp"]
-[ext_resource type="Texture2D" uid="uid://oll5sotkd2mr" path="res://assets/Sprites/Towers/Wizard/wizard_bullet.png" id="2_kdjpp"]
+[ext_resource type="Texture2D" uid="uid://oll5sotkd2mr" path="res://assets/sprites/Towers/Wizard/wizard_bullet.png" id="2_kdjpp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0umxa"]
 radius = 15.206904

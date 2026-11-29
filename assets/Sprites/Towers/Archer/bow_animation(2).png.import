@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://oh5k4a5cipic"
-path="res://.godot/imported/bow_animation(2).png-27b82d607ba210d71e97adb96ffc07ae.ctex"
+path="res://.godot/imported/bow_animation(2).png-8f3ed52505697fd982d6a2ef8c6fc26d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Towers/Archer/bow_animation(2).png"
-dest_files=["res://.godot/imported/bow_animation(2).png-27b82d607ba210d71e97adb96ffc07ae.ctex"]
+source_file="res://assets/sprites/Towers/Archer/bow_animation(2).png"
+dest_files=["res://.godot/imported/bow_animation(2).png-8f3ed52505697fd982d6a2ef8c6fc26d.ctex"]
 
 [params]
 
