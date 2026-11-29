@@ -1,10 +1,17 @@
-name: Publish to Itch.io
+name: Publish to Itch.io & GitHub Release
 
 on:
   push:
     branches: ["main"]
+    tags:
+      - 'v*'               # Bắt buộc thêm dòng này để nhận tag từ GitHub Desktop
     paths-ignore:
-      - 'README.md'          # Ignore changes to README.md
+      - 'README.md'        # Ignore changes to README.md
+
+# Cấp quyền để GitHub Actions tự động tạo Release và đính kèm file zip
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -20,9 +27,10 @@ jobs:
           godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_export_templates.tpz
           relative_project_path: ./
           archive_output: true
-        #env:
-          #GITHUB_TOKEN: ${{secrets.GH_TOKEN}}
+
+      # Chỉ đẩy lên itch.io khi merge/push vào nhánh main
       - name: Publish to Itch
+        if: startsWith(github.ref, 'refs/heads/main')
         uses: Ayowel/butler-to-itch@v1.3.1
         with:
           butler_key: ${{secrets.ITCHIO_TOKEN}}
@@ -31,3 +39,12 @@ jobs:
           version: ${{ github.ref_name }}
           files: |
             web ${{ steps.export.outputs.archive_directory }}/tower-defense-2d.zip
+
+      # Chỉ tạo GitHub Release khi bạn đẩy tag phiên bản (v0.8.0, v1.0.0...)
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Release ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: ${{ steps.export.outputs.archive_directory }}/tower-defense-2d.zip
