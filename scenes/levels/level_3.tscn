@@ -4,12 +4,6 @@
 [ext_resource type="TileSet" uid="uid://cka6qsjwi7fud" path="res://resources/tile_set/tile_set_winter.tres" id="2_0ljxa"]
 [ext_resource type="Resource" uid="uid://cq6uksdv3iuj1" path="res://resources/data/levels/level_3_data.tres" id="2_0qepi"]
 
-[sub_resource type="Curve2D" id="Curve2D_44gv1"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 287.00003, 285.00003, 0, 0, 0, 0, 450.00006, 382.00003, 0, 0, 0, 0, 499.00006, 356.00003, 0, 0, 0, 0, 644.00006, 440.00006, 0, 0, 0, 0, 607.00006, 469.00006, 0, 0, 0, 0, 773.0001, 572.00006)
-}
-point_count = 6
-
 [sub_resource type="Curve2D" id="Curve2D_0ljxa"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 286, 286, 0, 0, 0, 0, 449, 380, 0, 0, 0, 0, 501, 355, 0, 0, 0, 0, 551, 382, 0, 0, 0, 0, 697, 297, 0, 0, 0, 0, 801, 351, 0, 0, 0, 0, 849, 326, 0, 0, 0, 0, 1021, 422)
@@ -28,15 +22,18 @@ _data = {
 }
 point_count = 6
 
+[sub_resource type="Curve2D" id="Curve2D_44gv1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 287.00003, 285.00003, 0, 0, 0, 0, 450.00006, 382.00003, 0, 0, 0, 0, 499.00006, 356.00003, 0, 0, 0, 0, 644.00006, 440.00006, 0, 0, 0, 0, 607.00006, 469.00006, 0, 0, 0, 0, 773.0001, 572.00006)
+}
+point_count = 6
+
 [node name="Level3" unique_id=646251334 instance=ExtResource("1_44gv1")]
 level_data = ExtResource("2_0qepi")
 
-[node name="TileMapLayer" parent="." index="0" unique_id=1968430053]
+[node name="TileMapLayer" parent="." index="1" unique_id=1968430053]
 tile_map_data = PackedByteArray("AAACAAkADwAAAAAAAAACAAoADQAAAAAAAAACAAsADQAAAAAAAAADAAcADQAAAAAAAAADAAgADQAAAAAAAAADAAkADQAAAAAAAAADAAoADwAAAAAAAAADAAsADwAAAAAAAAADAAwADQAAAAAAAAADAA0ADQAAAAAAAAAEAAUADQAAAAAAAAAEAAYADQAAAAAAAAAEAAcADQAAAAAAAAAEAAgADQAAAAAAAAAEAAkADQAAAAAAAAAEAAoADQAAAAAAAAAEAAsAFgAAAAAAAAAEAAwAFwAAAAAAAAAEAA0ADQAAAAAAAAAEAA4ADQAAAAAAAAAEAA8ADQAAAAAAAAAFAAMADQAAAAAAAAAFAAQADwAAAAAAAAAFAAUADwAAAAAAAAAFAAYADQAAAAAAAAAFAAcADQAAAAAAAAAFAAgADQAAAAAAAAAFAAkADQAAAAAAAAAFAAoADQAAAAAAAAAFAAsAEAAAAAAAAAAFAAwAEgAAAAAAAAAFAA0ADwAAAAAAAAAFAA4ADQAAAAAAAAAFAA8AGAAAAAAAAAAFABAADQAAAAAAAAAFABEADQAAAAAAAAAGAAQADQAAAAAAAAAGAAUADQAAAAAAAAAGAAYADwAAAAAAAAAGAAcAGQAAAAAAAAAGAAgAGAAAAAAAAAAGAAkAFQAAAAAAAAAGAAoAEAAAAAAAAAAGAAsADQAAAAAAAAAGAAwADQAAAAAAAAAGAA0ADQAAAAAAAAAGAA4AGQAAAAAAAAAGAA8ADQAAAAAAAAAGABAADwAAAAAAAAAGABEADwAAAAAAAAAGABIADQAAAAAAAAAGABMADQAAAAAAAAAHAAYADQAAAAAAAAAHAAcADQAAAAAAAAAHAAgADQAAAAAAAAAHAAkADQAAAAAAAAAHAAoADwAAAAAAAAAHAAsAFwAAAAAAAAAHAAwADQAAAAAAAAAHAA0ADQAAAAAAAAAHAA4ADQAAAAAAAAAHAA8ADQAAAAAAAAAHABAADQAAAAAAAAAHABEADQAAAAAAAAAHABIADwAAAAAAAAAHABMADgAAAAAAAAAHABQADQAAAAAAAAAIAAgADQAAAAAAAAAIAAkADQAAAAAAAAAIAAoAFgAAAAAAAAAIAAsADwAAAAAAAAAIAAwADQAAAAAAAAAIAA0ADQAAAAAAAAAIAA4ADQAAAAAAAAAIAA8ADQAAAAAAAAAIABAADQAAAAAAAAAIABEADQAAAAAAAAAIABIADQAAAAAAAAAJAAoADQAAAAAAAAAJAAsADQAAAAAAAAAJAAwADwAAAAAAAAAJAA0ADwAAAAAAAAAJAA4ADQAAAAAAAAAJAA8ADQAAAAAAAAAJABAADQAAAAAAAAAKAAwADQAAAAAAAAAKAA0ADQAAAAAAAAAKAA4ADgAAAAAAAAA=")
 tile_set = ExtResource("2_0ljxa")
-
-[node name="EnemyPath" parent="." index="1" unique_id=2078967344 groups=["spawn_timers"]]
-curve = SubResource("Curve2D_44gv1")
 
 [node name="EnemyPath1" type="Path2D" parent="." index="2" unique_id=1406103716 groups=["spawn_timers"]]
 curve = SubResource("Curve2D_0ljxa")
@@ -47,6 +44,9 @@ curve = SubResource("Curve2D_0qepi")
 [node name="EnemyPath3" type="Path2D" parent="." index="4" unique_id=2047968645 groups=["spawn_timers"]]
 curve = SubResource("Curve2D_fmg3e")
 
+[node name="EnemyPath" parent="." index="5" unique_id=2078967344 groups=["spawn_timers"]]
+curve = SubResource("Curve2D_44gv1")
+
 [node name="Timer" type="Timer" parent="." index="6" unique_id=796453205 groups=["spawn_timers"]]
 one_shot = true
 
@@ -55,3 +55,10 @@ one_shot = true
 
 [node name="Timer3" type="Timer" parent="." index="8" unique_id=1305709905 groups=["spawn_timers"]]
 one_shot = true
+
+[node name="TowerPanel" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="0" unique_id=646288814 node_paths=PackedStringArray("grid_system", "level_node")]
+grid_system = NodePath("../../GridSystem")
+level_node = NodePath("../..")
+
+[node name="SettingsPopup" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="3" unique_id=2017878386]
+visible = false

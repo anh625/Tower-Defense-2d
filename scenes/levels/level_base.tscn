@@ -4,8 +4,15 @@
 [ext_resource type="Resource" uid="uid://bayf2r51nswkd" path="res://resources/data/levels/level_test_data.tres" id="2_morta"]
 [ext_resource type="PackedScene" uid="uid://cyfh7ibbxavoq" path="res://scenes/enemies/enemy_base.tscn" id="3_bbft6"]
 [ext_resource type="TileSet" uid="uid://mtpcqtqm70tm" path="res://resources/tile_set/tile_set_spring.tres" id="4_morta"]
-[ext_resource type="Texture2D" uid="uid://cob8pow3kca3m" path="res://assets/icons/Setting.png" id="14_osutr"]
-[ext_resource type="Texture2D" uid="uid://bsmh02dkifepx" path="res://assets/icons/pause.png" id="15_bc8pi"]
+[ext_resource type="Texture2D" uid="uid://b3o6qime63bvx" path="res://assets/ui/pause.png" id="8_x2afm"]
+[ext_resource type="Texture2D" uid="uid://c2fnt2dcl2qyp" path="res://assets/ui/setting.png" id="9_1vve2"]
+[ext_resource type="Texture2D" uid="uid://b54r73dfo4um" path="res://assets/ui/wave.png" id="10_p3ew5"]
+[ext_resource type="Texture2D" uid="uid://b3jr11h5dqxxy" path="res://assets/sprites/UFO/UFO(1).png" id="10_x2afm"]
+[ext_resource type="Texture2D" uid="uid://cccongebyer3h" path="res://assets/ui/gold.png" id="11_x2afm"]
+[ext_resource type="Texture2D" uid="uid://yan07vf001nc" path="res://assets/ui/hp.png" id="12_1vve2"]
+[ext_resource type="StyleBox" uid="uid://dfe3fo8u4fsa8" path="res://resources/ui/popup_panel_style.tres" id="17_1vve2"]
+[ext_resource type="Texture2D" uid="uid://bt6j732erx0te" path="res://assets/ui/bg_sky_islands.png" id="17_bbft6"]
+[ext_resource type="Texture2D" uid="uid://fapt0d8tmtsv" path="res://assets/ui/star_empty.png" id="18_bbft6"]
 [ext_resource type="PackedScene" uid="uid://ccqxp05djnofa" path="res://scenes/ui/settings_popup.tscn" id="19_4vntt"]
 [ext_resource type="PackedScene" uid="uid://c4vx16jo68fg5" path="res://scenes/managers/grid_system.tscn" id="19_ioey5"]
 [ext_resource type="PackedScene" uid="uid://cfqgnbfsrksct" path="res://scenes/ui/tower_panel.tscn" id="20_4vntt"]
@@ -19,6 +26,88 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 288.00003, 360.00003, 0, 0, 0, 0, 600.00006, 176.00002, 0, 0, 0, 0, 792.0001, 296.00003, 0, 0, 0, 0, 560.00006, 440.00006, 0, 0, 0, 0, 752.00006, 560.00006, 0, 0, 0, 0, 1024.0001, 400.00006)
 }
 point_count = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2afm"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.101960786, 0.07058824, 0.08235294, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="InputEventAction" id="InputEventAction_l4xu8"]
+action = &"q_key"
+
+[sub_resource type="Shortcut" id="Shortcut_p7rbk"]
+events = [SubResource("InputEventAction_l4xu8")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bbft6"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.105882354, 0.16862746, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="InputEventAction" id="InputEventAction_p3ew5"]
+action = &"e_key"
+
+[sub_resource type="Shortcut" id="Shortcut_3iy5o"]
+events = [SubResource("InputEventAction_p3ew5")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioey5"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.07058824, 0.09411765, 0.14901961, 0.8509804)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22745098, 0.3137255, 0.47058824, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vve2"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16862746, 0.5411765, 0.24313726, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31764707, 0.8117647, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.105882354, 0.36862746, 0.16470589, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 3)
 
 [sub_resource type="InputEventAction" id="InputEventAction_morta"]
 action = &"space_key"
@@ -38,22 +127,24 @@ action = &"s_key"
 [sub_resource type="Shortcut" id="Shortcut_hwb15"]
 events = [SubResource("InputEventAction_qj12d")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_l4xu8"]
-action = &"q_key"
-
-[sub_resource type="Shortcut" id="Shortcut_p7rbk"]
-events = [SubResource("InputEventAction_l4xu8")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_p3ew5"]
-action = &"e_key"
-
-[sub_resource type="Shortcut" id="Shortcut_3iy5o"]
-events = [SubResource("InputEventAction_p3ew5")]
-
 [node name="LevelBase" type="Node2D" unique_id=646251334]
 script = ExtResource("1_3iy5o")
 level_data = ExtResource("2_morta")
 enemy_base_scene = ExtResource("3_bbft6")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1826034938]
+layer = -100
+
+[node name="SkyBackground" type="TextureRect" parent="BackgroundLayer" unique_id=992913835]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_bbft6")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1968430053]
 y_sort_enabled = true
@@ -72,153 +163,15 @@ one_shot = true
 [node name="WaveCountdownTimer" type="Timer" parent="." unique_id=284986925]
 one_shot = true
 
-[node name="TowerPanel" parent="." unique_id=646288814 instance=ExtResource("20_4vntt")]
-
 [node name="GridSystem" parent="." unique_id=522242352 instance=ExtResource("19_ioey5")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1133417873]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD" unique_id=1761927139]
-offset_left = 536.0
-offset_right = 1344.0
-offset_bottom = 72.0
-theme_override_constants/separation = 30
+[node name="TowerPanel" parent="HUD" unique_id=646288814 node_paths=PackedStringArray("grid_system", "level_node") instance=ExtResource("20_4vntt")]
+grid_system = NodePath("../../GridSystem")
+level_node = NodePath("../..")
 
-[node name="EnemyLabel" type="Label" parent="HUD/HBoxContainer" unique_id=441713108]
-layout_mode = 2
-text = "ENEMY: 100"
-
-[node name="WaveLabel" type="Label" parent="HUD/HBoxContainer" unique_id=456152504]
-layout_mode = 2
-text = "Wave: 0/0"
-
-[node name="GoldLabel" type="Label" parent="HUD/HBoxContainer" unique_id=1610061813]
-layout_mode = 2
-text = "Gold: 250"
-
-[node name="HpLabel" type="Label" parent="HUD/HBoxContainer" unique_id=1818006132]
-layout_mode = 2
-text = "HP: 20"
-
-[node name="EarlyWaveBtn" type="Button" parent="HUD/HBoxContainer" unique_id=1118372598]
-layout_mode = 2
-shortcut = SubResource("Shortcut_morta")
-text = "Gọi Wave Sớm"
-
-[node name="ResultPopup" type="PanelContainer" parent="HUD" unique_id=1284321840]
-process_mode = 3
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -110.0
-offset_right = 175.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ResultPopup" unique_id=721730956]
-layout_mode = 2
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="HUD/ResultPopup/VBoxContainer" unique_id=1817609790]
-layout_mode = 2
-text = "CHIẾN THẮNG!"
-horizontal_alignment = 1
-
-[node name="StarsLabel" type="Label" parent="HUD/ResultPopup/VBoxContainer" unique_id=1148266122]
-layout_mode = 2
-text = "★ ★ ★"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ButtonsContainer" type="HBoxContainer" parent="HUD/ResultPopup/VBoxContainer" unique_id=1070589725]
-layout_mode = 2
-alignment = 1
-
-[node name="RestartBtn" type="Button" parent="HUD/ResultPopup/VBoxContainer/ButtonsContainer" unique_id=148864089]
-layout_mode = 2
-text = "Chơi lại"
-
-[node name="NextLevelBtn" type="Button" parent="HUD/ResultPopup/VBoxContainer/ButtonsContainer" unique_id=18469324]
-layout_mode = 2
-text = "Màn tiếp"
-
-[node name="MenuBtn" type="Button" parent="HUD/ResultPopup/VBoxContainer/ButtonsContainer" unique_id=1803063853]
-layout_mode = 2
-text = "Menu chính"
-
-[node name="PausePopup" type="PanelContainer" parent="HUD" unique_id=1315434430]
-process_mode = 3
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -130.0
-offset_right = 130.0
-offset_bottom = 90.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PausePopup" unique_id=2044771728]
-layout_mode = 2
-alignment = 1
-
-[node name="PauseTitle" type="Label" parent="HUD/PausePopup/VBoxContainer" unique_id=14564354]
-layout_mode = 2
-text = "TẠM DỪNG"
-horizontal_alignment = 1
-
-[node name="ResumeBtn" type="Button" parent="HUD/PausePopup/VBoxContainer" unique_id=2023372611]
-layout_mode = 2
-text = "Tiếp tục"
-
-[node name="PauseRestartBtn" type="Button" parent="HUD/PausePopup/VBoxContainer" unique_id=549627651]
-layout_mode = 2
-text = "Chơi lại"
-
-[node name="PauseMenuBtn" type="Button" parent="HUD/PausePopup/VBoxContainer" unique_id=747578611]
-layout_mode = 2
-text = "Menu chính"
-
-[node name="SettingsPopup" parent="HUD" unique_id=2017878386 instance=ExtResource("19_4vntt")]
-
-[node name="Pause" type="TextureButton" parent="HUD" unique_id=1588682197]
-offset_right = 256.0
-offset_bottom = 256.0
-scale = Vector2(0.25, 0.25)
-shortcut = SubResource("Shortcut_jstxl")
-texture_normal = ExtResource("15_bc8pi")
-
-[node name="Setting" type="TextureButton" parent="HUD" unique_id=736938672]
-offset_top = 712.0
-offset_right = 558.0
-offset_bottom = 1270.0
-scale = Vector2(0.1, 0.1)
-shortcut = SubResource("Shortcut_hwb15")
-texture_normal = ExtResource("14_osutr")
-
-[node name="FreezeCooldownOverlay" type="TextureProgressBar" parent="HUD" unique_id=985252042]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1273.0
-offset_top = 692.0
-offset_right = 1273.0
-offset_bottom = 692.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-step = 0.05
-fill_mode = 4
-
-[node name="SkillHUD" type="Control" parent="." unique_id=2123321251]
+[node name="SkillHUD" type="Control" parent="HUD" unique_id=2123321251]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -228,47 +181,41 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("22_7wjjj")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SkillHUD" unique_id=221244715]
+[node name="SkillsContainer" type="HBoxContainer" parent="HUD/SkillHUD" unique_id=1207617543]
 layout_mode = 0
-offset_left = 1185.0
-offset_top = 665.0
-offset_right = 1345.0
-offset_bottom = 764.0
-
-[node name="LabelSkillContainer" type="HBoxContainer" parent="SkillHUD/VBoxContainer" unique_id=1668888401]
-layout_mode = 2
+offset_left = 1137.0
+offset_top = 684.0
+offset_right = 1309.0
+offset_bottom = 762.0
 theme_override_constants/separation = 16
 
-[node name="LabelMeteorBtn2" type="Label" parent="SkillHUD/VBoxContainer/LabelSkillContainer" unique_id=233974460]
-custom_minimum_size = Vector2(72, 0)
-custom_maximum_size = Vector2(72, -1)
+[node name="PanelContainer" type="PanelContainer" parent="HUD/SkillHUD/SkillsContainer" unique_id=308331121]
+custom_minimum_size = Vector2(76, 76)
 layout_mode = 2
-text = "[Q]"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2afm")
 
-[node name="LabelMeteorBtn" type="Label" parent="SkillHUD/VBoxContainer/LabelSkillContainer" unique_id=398098201]
-custom_minimum_size = Vector2(72, 0)
-custom_maximum_size = Vector2(72, -1)
-layout_mode = 2
-text = "[E]"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SkillsContainer" type="HBoxContainer" parent="SkillHUD/VBoxContainer" unique_id=1207617543]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="BtnMeteor" type="TextureButton" parent="SkillHUD/VBoxContainer/SkillsContainer" unique_id=1389104311]
+[node name="BtnMeteor" type="TextureButton" parent="HUD/SkillHUD/SkillsContainer/PanelContainer" unique_id=1389104311]
 custom_minimum_size = Vector2(72, 72)
 custom_maximum_size = Vector2(72, 72)
 layout_mode = 2
 offset_transform_enabled = true
 shortcut = SubResource("Shortcut_p7rbk")
 texture_normal = ExtResource("22_4vntt")
-stretch_mode = 0
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="MeteorCooldownOverlay" type="TextureProgressBar" parent="SkillHUD/VBoxContainer/SkillsContainer/BtnMeteor" unique_id=537716059]
+[node name="LabelMeteorBtn2" type="Label" parent="HUD/SkillHUD/SkillsContainer/PanelContainer/BtnMeteor" unique_id=233974460]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 1
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 75.0
+offset_bottom = 29.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[Q]"
+
+[node name="MeteorCooldownOverlay" type="TextureProgressBar" parent="HUD/SkillHUD/SkillsContainer/PanelContainer/BtnMeteor" unique_id=537716059]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -279,7 +226,7 @@ mouse_filter = 2
 step = 0.05
 fill_mode = 4
 
-[node name="MeteorTimerLabel" type="Label" parent="SkillHUD/VBoxContainer/SkillsContainer/BtnMeteor" unique_id=34653801]
+[node name="MeteorTimerLabel" type="Label" parent="HUD/SkillHUD/SkillsContainer/PanelContainer/BtnMeteor" unique_id=34653801]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -291,16 +238,34 @@ theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BtnFreeze" type="TextureButton" parent="SkillHUD/VBoxContainer/SkillsContainer" unique_id=2109046077]
+[node name="PanelContainer2" type="PanelContainer" parent="HUD/SkillHUD/SkillsContainer" unique_id=1222800857]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bbft6")
+
+[node name="BtnFreeze" type="TextureButton" parent="HUD/SkillHUD/SkillsContainer/PanelContainer2" unique_id=2109046077]
 custom_minimum_size = Vector2(72, 72)
 custom_maximum_size = Vector2(72, 72)
 layout_mode = 2
 offset_transform_enabled = true
 shortcut = SubResource("Shortcut_3iy5o")
 texture_normal = ExtResource("23_48lp4")
-stretch_mode = 0
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="FreezeTimerLabel" type="Label" parent="SkillHUD/VBoxContainer/SkillsContainer/BtnFreeze" unique_id=143413613]
+[node name="LabelMeteorBtn" type="Label" parent="HUD/SkillHUD/SkillsContainer/PanelContainer2/BtnFreeze" unique_id=398098201]
+custom_minimum_size = Vector2(72, 0)
+custom_maximum_size = Vector2(72, -1)
+layout_mode = 1
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 75.0
+offset_bottom = 29.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[E]"
+
+[node name="FreezeTimerLabel" type="Label" parent="HUD/SkillHUD/SkillsContainer/PanelContainer2/BtnFreeze" unique_id=143413613]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -313,7 +278,275 @@ text = "40"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AoEReticle" type="Node2D" parent="SkillHUD" unique_id=347950360]
+[node name="FreezeCooldownOverlay" type="TextureProgressBar" parent="HUD/SkillHUD/SkillsContainer/PanelContainer2/BtnFreeze" unique_id=985252042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+step = 0.05
+fill_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SkillHUD" unique_id=221244715]
+visible = false
+layout_mode = 0
+offset_left = 1137.0
+offset_top = 682.0
+offset_right = 1309.0
+offset_bottom = 765.0
+alignment = 1
+
+[node name="AoEReticle" type="Node2D" parent="HUD/SkillHUD" unique_id=347950360]
+
+[node name="TopHudBar" type="PanelContainer" parent="HUD" unique_id=299663255]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -618.5
+offset_top = 12.0
+offset_right = 318.5
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ioey5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopHudBar" unique_id=1761927139]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="WaveGroup2" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=727643769]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnemyIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/WaveGroup2" unique_id=491705250]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("10_x2afm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/WaveGroup2" unique_id=441713108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+text = "ENEMY: 100"
+
+[node name="WaveGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1514049882]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WaveIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/WaveGroup" unique_id=744105958]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("10_p3ew5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WaveLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/WaveGroup" unique_id=456152504]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45490196, 0.7529412, 0.9882353, 1)
+text = "Wave: 0/0"
+
+[node name="GoldGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1323182049]
+layout_mode = 2
+
+[node name="GoldIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/GoldGroup" unique_id=740364813]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("11_x2afm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GoldLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/GoldGroup" unique_id=1610061813]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
+text = "Gold: 250"
+
+[node name="HpGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1712697112]
+layout_mode = 2
+
+[node name="HpIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/HpGroup" unique_id=1357689941]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("12_1vve2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HpLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/HpGroup" unique_id=1818006132]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.41960785, 0.41960785, 1)
+text = "HP: 20"
+
+[node name="EarlyWaveBtn" type="Button" parent="HUD/TopHudBar/HBoxContainer" unique_id=1118372598]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1vve2")
+shortcut = SubResource("Shortcut_morta")
+text = "Gọi Wave Sớm"
+
+[node name="Pause" type="TextureButton" parent="HUD" unique_id=1588682197]
+offset_right = 80.0
+offset_bottom = 80.0
+shortcut = SubResource("Shortcut_jstxl")
+texture_normal = ExtResource("8_x2afm")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Setting" type="TextureButton" parent="HUD" unique_id=736938672]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_right = 80.0
+grow_vertical = 0
+shortcut = SubResource("Shortcut_hwb15")
+texture_normal = ExtResource("9_1vve2")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ResultPopup" type="ColorRect" parent="HUD" unique_id=1692271755]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.61960787)
+
+[node name="Box" type="PanelContainer" parent="HUD/ResultPopup" unique_id=1595909869]
+custom_minimum_size = Vector2(480, 310)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -191.5
+offset_top = -54.0
+offset_right = 191.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("17_1vve2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ResultPopup/Box" unique_id=721730956]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUD/ResultPopup/Box/VBoxContainer" unique_id=1817609790]
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "CHIẾN THẮNG!"
+horizontal_alignment = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="HUD/ResultPopup/Box/VBoxContainer" unique_id=529516111]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="HUD/ResultPopup/Box/VBoxContainer/StarsBox" unique_id=1218512215]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("18_bbft6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="HUD/ResultPopup/Box/VBoxContainer/StarsBox" unique_id=516097772]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+texture = ExtResource("18_bbft6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="HUD/ResultPopup/Box/VBoxContainer/StarsBox" unique_id=1317062158]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("18_bbft6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="HUD/ResultPopup/Box/VBoxContainer" unique_id=1070589725]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RestartBtn" type="Button" parent="HUD/ResultPopup/Box/VBoxContainer/ButtonsContainer" unique_id=148864089]
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+text = "Chơi lại"
+
+[node name="NextLevelBtn" type="Button" parent="HUD/ResultPopup/Box/VBoxContainer/ButtonsContainer" unique_id=18469324]
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+text = "Màn tiếp"
+
+[node name="MenuBtn" type="Button" parent="HUD/ResultPopup/Box/VBoxContainer/ButtonsContainer" unique_id=1803063853]
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+text = "Menu chính"
+
+[node name="PausePopup" type="ColorRect" parent="HUD" unique_id=1108003663]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.61960787)
+
+[node name="Box" type="PanelContainer" parent="HUD/PausePopup" unique_id=1177264739]
+custom_minimum_size = Vector2(360, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -88.0
+offset_right = 73.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("17_1vve2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PausePopup/Box" unique_id=2044771728]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="HUD/PausePopup/Box/VBoxContainer" unique_id=14564354]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "TẠM DỪNG"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="HUD/PausePopup/Box/VBoxContainer" unique_id=2023372611]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 5
+theme_override_styles/normal = SubResource("StyleBoxFlat_1vve2")
+text = "Tiếp tục"
+
+[node name="PauseRestartBtn" type="Button" parent="HUD/PausePopup/Box/VBoxContainer" unique_id=549627651]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 5
+text = "Chơi lại"
+
+[node name="PauseMenuBtn" type="Button" parent="HUD/PausePopup/Box/VBoxContainer" unique_id=747578611]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 5
+text = "Menu chính"
+
+[node name="SettingsPopup" parent="HUD" unique_id=2017878386 instance=ExtResource("19_4vntt")]
+visible = false
 
 [node name="SkillManager" type="Node2D" parent="." unique_id=97657286]
 script = ExtResource("25_jqu2d")

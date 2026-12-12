@@ -1,15 +1,19 @@
 class_name SelectLevel
 extends Control
 
+# Nạp sẵn các tài nguyên icon
+const STAR_FILLED = preload("res://assets/ui/star_filled.png")
+const STAR_EMPTY = preload("res://assets/ui/star_empty.png")
+const LOCK_ICON = preload("res://assets/ui/lock_icon.png")
+
 @onready var back_btn: BaseButton = find_child("BackBtn", true, false) as BaseButton
 @onready var level_1_btn: Button = find_child("Level1Btn", true, false) as Button
 @onready var level_2_btn: Button = find_child("Level2Btn", true, false) as Button
 @onready var level_3_btn: Button = find_child("Level3Btn", true, false) as Button
 
-@onready var stars_1_label: Label = find_child("Stars1Label", true, false) as Label
-@onready var stars_2_label: Label = find_child("Stars2Label", true, false) as Label
-@onready var stars_3_label: Label = find_child("Stars3Label", true, false) as Label
-
+@onready var stars_1_container: HBoxContainer = find_child("Stars1Container", true, false) as HBoxContainer
+@onready var stars_2_container: HBoxContainer = find_child("Stars2Container", true, false) as HBoxContainer
+@onready var stars_3_container: HBoxContainer = find_child("Stars3Container", true, false) as HBoxContainer
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -29,37 +33,46 @@ func _ready() -> void:
 		
 	refresh_level_buttons()
 
-
-## Đọc dữ liệu từ SaveManager để mở khóa nút chọn màn và hiển thị số sao (SCRUM-77)
 func refresh_level_buttons() -> void:
 	SaveManager.get_process_data()
-	_update_single_level_ui(1, level_1_btn, stars_1_label)
-	_update_single_level_ui(2, level_2_btn, stars_2_label)
-	_update_single_level_ui(3, level_3_btn, stars_3_label)
+	_update_single_level_ui(1, level_1_btn, stars_1_container)
+	_update_single_level_ui(2, level_2_btn, stars_2_container)
+	_update_single_level_ui(3, level_3_btn, stars_3_container)
 
-
-func _update_single_level_ui(level_id: int, btn: Button, stars_lbl: Label) -> void:
+func _update_single_level_ui(level_id: int, btn: Button, stars_box: HBoxContainer) -> void:
 	var is_unlocked: bool = SaveManager.is_level_unlocked(level_id)
 	var stars: int = SaveManager.get_level_stars(level_id)
-	#print(is_unlocked, stars)
+	print("stars: ", stars)
+	print("is_unlocked: ", is_unlocked)
 	
 	if btn:
 		btn.disabled = not is_unlocked
 		if is_unlocked:
 			btn.text = "LEVEL %d" % level_id
+			btn.icon = null
 		else:
-			btn.text = "LEVEL %d\n(Khóa)" % level_id
+			btn.text = "LOCKED"
+			btn.icon = LOCK_ICON
+			btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
+			btn.expand_icon = true
 			
-	if stars_lbl:
-		if is_unlocked:
-			stars_lbl.text = "★ ".repeat(stars) + "☆ ".repeat(3 - stars)
-		else:
-			stars_lbl.text = "☆ ☆ ☆"
-
+	if stars_box:
+		print("true")
+		var star_nodes = stars_box.get_children()
+		for i in range(star_nodes.size()):
+			var star_rect = star_nodes[i] as TextureRect
+			if star_rect:
+				if is_unlocked and i < stars:
+					star_rect.texture = STAR_FILLED
+				else:
+					star_rect.texture = STAR_EMPTY
+		
+		# Làm mờ hàng sao nếu màn chơi chưa được mở khóa
+		stars_box.modulate.a = 1.0 if is_unlocked else 0.4
 
 func go_to_main_menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
-
 
 func go_to_level(level_id: int) -> void:
 	if not SaveManager.is_level_unlocked(level_id):
@@ -71,7 +84,6 @@ func go_to_level(level_id: int) -> void:
 		get_tree().change_scene_to_file(level_path)
 	else:
 		print("[SelectLevel] Màn chơi đã mở khóa nhưng chưa tạo file scene: ", level_path)
-
 
 func on_upload_save_pressed() -> void:
 	SaveManager.trigger_web_file_upload()

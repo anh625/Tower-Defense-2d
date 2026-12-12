@@ -87,15 +87,22 @@ var bg_style := StyleBoxFlat.new()
 
 func _ready() -> void:
 	add_to_group("enemies")
-	if data:
-		current_hp = data.max_hp
+	# Nếu chưa gắn file .tres, tạo EnemyData mặc định để tránh lỗi null ở cả _ready() lẫn các hàm khác
+	if data == null:
+		push_warning("Enemy: data bị null, tự động khởi tạo EnemyData mặc định.")
+		data = EnemyData.new()
+	#if data:
+		#current_hp = data.max_hp
+		##current_hp = 100
+		## Tự động nạp hình dạng quái từ EnemyData.tres
+		#if data.sprite_texture != null and sprite != null:
+			#sprite.texture = data.sprite_texture
+			##print("Đã nạp sprite cho enemy")
+	#else:
 		#current_hp = 100
-		# Tự động nạp hình dạng quái từ EnemyData.tres
-		if data.sprite_texture != null and sprite != null:
-			sprite.texture = data.sprite_texture
-			#print("Đã nạp sprite cho enemy")
-	else:
-		current_hp = 100
+	if data.sprite_texture != null and sprite != null:
+		sprite.texture = data.sprite_texture
+	current_hp = data.max_hp
 	hp_progress_bar.max_value = data.max_hp
 	#print("current_hp: ", current_hp)
 	hit_armor_badge.modulate.a = 0.0
@@ -131,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 		
-	_sync_status_icons()
+	
 	#========================================
 	#Debuff quái
 	#========================================
@@ -243,6 +250,7 @@ func _physics_process(delta: float) -> void:
 		shield_break_timer -= delta
 		if shield_break_timer <= 0:
 			shield_break_timer = 0
+			cancel_break_shield()
 			#print("shield_break_timer end")
 	
 	if hit_shield_cd > 0:
@@ -281,6 +289,8 @@ func _physics_process(delta: float) -> void:
 	var move_speed: float = data.move_speed if data else 100.0
 	progress += move_speed * speed_multiplier * delta
 	#hp_label.text = str(current_hp)
+	
+	_sync_status_icons()
 	
 	if progress_ratio >= 1.0:
 		reach_base()
@@ -337,7 +347,7 @@ func apply_nebula_burn(percent_per_sec: float, duration: float) -> void:
 func _process_nebula_burn_tick() -> void:
 	if is_dead or not data or is_immortal:
 		return
-	# Ví dụ: 3% Max HP/giây -> mỗi 0.5s đốt 1.5% Max HP (Boss 3000 máu mất 45 máu/nhịp)
+	# Ví dụ: 6% Max HP/giây -> mỗi 0.5s đốt 3% Max HP (max 25 máu/nhịp)
 	var burn_dmg: int = int(clampf(data.max_hp * burn_percent_per_sec * 0.5, 2.0, 25))
 	current_hp -= burn_dmg
 	_update_hp_ui()

@@ -2,6 +2,27 @@
 
 [ext_resource type="Script" uid="uid://cfwqjkybd8sn7" path="res://scripts/ui/level_select.gd" id="1_l0h45"]
 [ext_resource type="Texture2D" uid="uid://ilsfia2lw7us" path="res://assets/icons/back.png" id="2_7l8mc"]
+[ext_resource type="Texture2D" uid="uid://b10vabr6lb1y5" path="res://assets/ui/bg_main_level.png" id="2_ccmqc"]
+[ext_resource type="Texture2D" uid="uid://xngsj7hfxwkd" path="res://assets/ui/level1.png" id="4_8yp2s"]
+[ext_resource type="Texture2D" uid="uid://fapt0d8tmtsv" path="res://assets/ui/star_empty.png" id="5_8ehll"]
+[ext_resource type="Texture2D" uid="uid://bg1kqu164uch" path="res://assets/ui/level2.png" id="6_i7y2i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2qwf"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.078431375, 0.11372549, 0.18039216, 0.9019608)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3019608, 0.43529412, 0.65882355, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 5
 
 [node name="SelectLevel" type="Control" unique_id=39339049]
 layout_mode = 3
@@ -12,23 +33,53 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l0h45")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1235162085]
+[node name="Background" type="TextureRect" parent="." unique_id=429635631]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.99215686, 1, 1, 0.30980393)
+texture = ExtResource("2_ccmqc")
+expand_mode = 1
+flip_h = true
+
+[node name="DarkOverlay" type="ColorRect" parent="." unique_id=254440352]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.047058824, 0.07450981, 0.13333334, 0.4509804)
 
 [node name="HeaderLabel" type="Label" parent="." unique_id=60133168]
-layout_mode = 0
-offset_right = 1664.0
-offset_bottom = 77.0
-theme_override_font_sizes/font_size = 42
-text = "SELECT LEVEL"
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.5
+offset_top = 48.0
+offset_right = 158.5
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.08627451, 0.1254902, 0.2, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 52
+text = "Chọn level"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BackBtn" type="TextureButton" parent="." unique_id=1894204767]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = 572.0
+offset_bottom = 560.0
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("2_7l8mc")
 
 [node name="LevelsContainer" type="HBoxContainer" parent="." unique_id=925669826]
 layout_mode = 1
@@ -37,53 +88,173 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -56.0
+offset_right = 320.0
+offset_bottom = 116.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 56
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LevelsContainer" unique_id=2065397560]
+[node name="Level1Card" type="PanelContainer" parent="LevelsContainer" unique_id=929128345]
+custom_minimum_size = Vector2(300, 340)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t2qwf")
 
-[node name="Level1Btn" type="Button" parent="LevelsContainer/VBoxContainer" unique_id=1183166562]
-custom_minimum_size = Vector2(180, 140)
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelsContainer/Level1Card" unique_id=2065397560]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Preview1" type="TextureRect" parent="LevelsContainer/Level1Card/VBoxContainer" unique_id=345832047]
+custom_minimum_size = Vector2(268, 175)
+layout_mode = 2
+texture = ExtResource("4_8yp2s")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Level1Btn" type="Button" parent="LevelsContainer/Level1Card/VBoxContainer" unique_id=1183166562]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "LEVEL 1"
 
-[node name="Stars1Label" type="Label" parent="LevelsContainer/VBoxContainer" unique_id=525074390]
+[node name="Stars1Label" type="Label" parent="LevelsContainer/Level1Card/VBoxContainer" unique_id=525074390]
+visible = false
 layout_mode = 2
 text = "☆ ☆ ☆"
 horizontal_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="LevelsContainer" unique_id=1157810437]
+[node name="Stars1Container" type="HBoxContainer" parent="LevelsContainer/Level1Card/VBoxContainer" unique_id=1330726958]
 layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
 
-[node name="Level2Btn" type="Button" parent="LevelsContainer/VBoxContainer2" unique_id=484909587]
-custom_minimum_size = Vector2(180, 140)
+[node name="Star1" type="TextureRect" parent="LevelsContainer/Level1Card/VBoxContainer/Stars1Container" unique_id=1479657579]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="LevelsContainer/Level1Card/VBoxContainer/Stars1Container" unique_id=1155150500]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="LevelsContainer/Level1Card/VBoxContainer/Stars1Container" unique_id=382486789]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Level2Card" type="PanelContainer" parent="LevelsContainer" unique_id=931173264]
+custom_minimum_size = Vector2(300, 340)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t2qwf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelsContainer/Level2Card" unique_id=2073931182]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Preview2" type="TextureRect" parent="LevelsContainer/Level2Card/VBoxContainer" unique_id=78840282]
+custom_minimum_size = Vector2(268, 175)
+layout_mode = 2
+texture = ExtResource("6_i7y2i")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Level2Btn" type="Button" parent="LevelsContainer/Level2Card/VBoxContainer" unique_id=1582155797]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "LEVEL 2"
 
-[node name="Stars2Label" type="Label" parent="LevelsContainer/VBoxContainer2" unique_id=1403224454]
+[node name="Stars1Label" type="Label" parent="LevelsContainer/Level2Card/VBoxContainer" unique_id=1702340983]
+visible = false
 layout_mode = 2
 text = "☆ ☆ ☆"
 horizontal_alignment = 1
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="LevelsContainer" unique_id=2116661260]
+[node name="Stars2Container" type="HBoxContainer" parent="LevelsContainer/Level2Card/VBoxContainer" unique_id=1069270601]
 layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
 
-[node name="Level3Btn" type="Button" parent="LevelsContainer/VBoxContainer3" unique_id=1248647319]
-custom_minimum_size = Vector2(180, 140)
+[node name="Star1" type="TextureRect" parent="LevelsContainer/Level2Card/VBoxContainer/Stars2Container" unique_id=2005463855]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="LevelsContainer/Level2Card/VBoxContainer/Stars2Container" unique_id=835118137]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="LevelsContainer/Level2Card/VBoxContainer/Stars2Container" unique_id=1114343751]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Level3Card" type="PanelContainer" parent="LevelsContainer" unique_id=1808148994]
+custom_minimum_size = Vector2(300, 340)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t2qwf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelsContainer/Level3Card" unique_id=235293534]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Preview3" type="TextureRect" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1709827488]
+custom_minimum_size = Vector2(268, 175)
+layout_mode = 2
+texture = ExtResource("4_8yp2s")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Level3Btn" type="Button" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1060412169]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "LEVEL 3"
 
-[node name="Stars3Label" type="Label" parent="LevelsContainer/VBoxContainer3" unique_id=1546662168]
+[node name="Stars1Label" type="Label" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1465868048]
+visible = false
 layout_mode = 2
 text = "☆ ☆ ☆"
 horizontal_alignment = 1
 
-[node name="BackBtn" type="Button" parent="." unique_id=93227330]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-scale = Vector2(0.1, 0.1)
-icon = ExtResource("2_7l8mc")
+[node name="Stars3Container" type="HBoxContainer" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1960178870]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelsContainer/Level3Card/VBoxContainer/Stars3Container" unique_id=1504930893]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="LevelsContainer/Level3Card/VBoxContainer/Stars3Container" unique_id=32602541]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="LevelsContainer/Level3Card/VBoxContainer/Stars3Container" unique_id=1333151777]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8ehll")
+expand_mode = 1
+stretch_mode = 5
