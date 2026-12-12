@@ -42,7 +42,8 @@ func _ready() -> void:
 		grid_system = level_node.get_node_or_null("GridSystem") as GridSystem
 	if btn_target_mode:
 		btn_target_mode.pressed.connect(_on_target_mode_pressed)
-		
+	if title_label:
+		title_label.modulate = Color(0.424, 0.541, 0.0, 1.0)
 	preview_indicator.visible = false
 	preview_sprite.position = Vector2(0, -44)
 	
@@ -50,15 +51,15 @@ func _ready() -> void:
 		upgrade_popup.visible = false
 	
 	if btn_archer and archer_data:
-		btn_archer.text = "Mua Cung - " + str(archer_data.cost) + "G"
+		btn_archer.text = str(archer_data.cost) + "V"
 		btn_archer.pressed.connect(func(): start_placement_preview(archer_data))
 		
 	if btn_wizard and wizard_data:
-		btn_wizard.text = "Mua Pháp Sư - " + str(wizard_data.cost) + "G"
+		btn_wizard.text = str(wizard_data.cost) + "V"
 		btn_wizard.pressed.connect(func(): start_placement_preview(wizard_data))
 		
 	if btn_barrack and barrack_data:
-		btn_barrack.text = "Mua Kiếm Sĩ - " + str(barrack_data.cost) + "G"
+		btn_barrack.text = str(barrack_data.cost) + "V"
 		btn_barrack.pressed.connect(func(): start_placement_preview(barrack_data))
 	
 	# Kết nối sự kiện cho các nút Nâng cấp, Bán, Đóng
@@ -197,11 +198,11 @@ func _update_upgrade_popup_ui() -> void:
 			btn_upgrade.disabled = true
 		else:
 			var upg_cost: int = selected_tower.get_upgrade_cost()
-			btn_upgrade.text = "Nâng cấp (%dG)" % upg_cost
+			btn_upgrade.text = "Nâng cấp (%dV)" % upg_cost
 			btn_upgrade.disabled = not (level_node and level_node.can_afford(upg_cost))
 			
 	if btn_sell:
-		btn_sell.text = "Bán (+%dG)" % selected_tower.get_sell_refund()
+		btn_sell.text = "Bán (+%dV)" % selected_tower.get_sell_refund()
 		
 	if btn_target_mode:
 		btn_target_mode.text = "Mục tiêu: " + selected_tower.get_target_mode_name()

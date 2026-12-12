@@ -76,6 +76,11 @@ var is_game_over: bool = false
 @onready var bgm_slider: HSlider = find_child("BgmSlider", true, false) as HSlider
 @onready var sfx_slider: HSlider = find_child("SfxSlider", true, false) as HSlider
 @onready var close_settings_btn: Button = find_child("CloseSettingsBtn", true, false) as Button
+
+@export var star_filled_tex: Texture2D = preload("res://assets/ui/star_filled.png")
+@export var star_empty_tex: Texture2D = preload("res://assets/ui/star_empty.png")
+
+@onready var stars_box: HBoxContainer = find_child("StarsBox", true, false) as HBoxContainer
 func _ready() -> void:
 	#Lấy danh sách đường đi của quái
 	enemy_paths.clear()
@@ -473,19 +478,19 @@ func add_gold(amount: int) -> void:
 	
 func _on_gold_changed_ui(new_gold: int) -> void:
 	if gold_label:
-		gold_label.text = "Gold: " + str(new_gold)
+		gold_label.text = "Vàng: " + str(new_gold)
 
 func _on_base_hp_changed_ui(new_hp: int) -> void:
 	if hp_label:
-		hp_label.text = "HP: " + str(new_hp)
+		hp_label.text = "Máu: " + str(new_hp)
 
 func _on_wave_changed_ui(wave_idx: int, total_waves: int) -> void:
 	if wave_label:
-		wave_label.text = "Wave: %d/%d" % [wave_idx, total_waves]
+		wave_label.text = "Đợt: %d/%d" % [wave_idx, total_waves]
 
 func _on_enemy_changed_ui(count: int) -> void:
 	if enemy_label:
-		enemy_label.text = "Enemy alive: %d" %(count)
+		enemy_label.text = "UFO: %d" %(count)
 		
 ## Tính số sao dựa trên % máu Nhà chính còn lại
 func calculate_stars() -> int:
@@ -505,18 +510,24 @@ func show_result_popup(is_victory: bool, stars: int) -> void:
 		return
 		
 	result_popup.visible = true
-	get_tree().paused = true # Đóng băng mọi hoạt động dưới bản đồ
+	get_tree().paused = true
 	
 	if is_victory:
 		title_label.text = "CHIẾN THẮNG!"
-		stars_label.visible = true
-		stars_label.text = "Đánh giá: " + "★ ".repeat(stars) + "☆ ".repeat(3 - stars)
-		next_level_btn.visible = true
-		# Chỉ hiện nút Màn tiếp nếu chưa phải màn cuối (Màn 3)
+		title_label.add_theme_color_override("font_color", Color("#ffd166"))
+		if stars_box:
+			stars_box.visible = true
+			var star_nodes := stars_box.get_children()
+			for i in range(star_nodes.size()):
+				var star_rect := star_nodes[i] as TextureRect
+				if star_rect:
+					star_rect.texture = star_filled_tex if i < stars else star_empty_tex
 		next_level_btn.visible = (level_data != null and level_data.level_id < 3)
 	else:
 		title_label.text = "THẤT BẠI!"
-		stars_label.visible = false
+		title_label.add_theme_color_override("font_color", Color("#ff6b6b"))
+		if stars_box:
+			stars_box.visible = false
 		next_level_btn.visible = false
 
 

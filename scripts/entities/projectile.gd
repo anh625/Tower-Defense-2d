@@ -101,7 +101,7 @@ func hit_target(enemy: Enemy) -> void:
 
 
 ## Xử lý Nổ lan (Lv2) và Hủy Diệt Tinh Vân + Giật năng lượng (Lv3) của Tháp Pháp Sư
-func _handle_wizard_magic_impact(main_enemy: Enemy, main_damage: float) -> void:	
+func _handle_wizard_magic_impact(main_enemy: Enemy, main_damage: float) -> void:
 	var m_dmg = main_damage + clampf(main_enemy.data.max_hp*percent_hp_dmg_bonus, 0, cap_percent_hp_dmg_bonus)
 	main_enemy.take_damage(m_dmg, armor_penetration)
 	var impact_pos: Vector2 = main_enemy.global_position
@@ -109,7 +109,7 @@ func _handle_wizard_magic_impact(main_enemy: Enemy, main_damage: float) -> void:
 	var vfx_scale := Vector2(0.85, 0.85) if wizard_level == 1 else Vector2(1.25, 1.25)
 	_spawn_hit_vfx(impact_pos, vfx_scale, vfx_color)
 	
-	# Level 3: Đốt máu mục tiêu chính theo % Max HP (2% mỗi giây trong 3.5 giây)
+	# Level 3: Đốt máu mục tiêu chính theo % Max HP (6% mỗi giây trong 3.5 giây)
 	if applies_nebula_burn and is_instance_valid(main_enemy) and not main_enemy.is_dead:
 		main_enemy.apply_nebula_burn(0.06, 3.5)
 		

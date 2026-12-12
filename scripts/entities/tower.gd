@@ -498,7 +498,7 @@ func get_upgrade_cost() -> int:
 	
 ## Tính lượng vàng hoàn trả khi bán tháp (70% tổng vàng đã đầu tư)
 func get_sell_refund() -> int:
-	return int(round(total_invested_gold * 0.7))
+	return int(total_invested_gold * 0.7)
 	
 ## Lấy bán kính tầm bắn ở cấp độ hiện tại
 func get_current_range() -> float:

@@ -185,5 +185,15 @@ position = Vector2(600.4, 308.85)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("13_mqh5v")
 
-[node name="EnemyPath" parent="." index="2" unique_id=2078967344]
+[node name="EnemyPath" parent="." index="3" unique_id=2078967344]
 curve = SubResource("Curve2D_dnkej")
+
+[node name="TowerPanel" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="0" unique_id=646288814 node_paths=PackedStringArray("grid_system", "level_node")]
+grid_system = NodePath("../../GridSystem")
+level_node = NodePath("../..")
+
+[node name="ResultPopup" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="1" unique_id=1284321840]
+visible = true
+
+[node name="SettingsPopup" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="3" unique_id=2017878386]
+visible = false
