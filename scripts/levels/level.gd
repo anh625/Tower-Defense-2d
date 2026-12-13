@@ -434,7 +434,7 @@ func _on_level_victory() -> void:
 	
 	var stars: int = calculate_stars()
 	print(">>> CHIẾN THẮNG! Số sao đạt được: ", stars, " <<<")
-	AudioManager.play_sfx("victory")
+	AudioManager.play_sfx("victory", true)
 	# Lưu số sao đạt được và mở khóa màn chơi tiếp theo
 	if level_data:
 		SaveManager.save_progress(level_data.level_id, stars)
@@ -448,7 +448,7 @@ func _on_base_hp_depleted() -> void:
 	if is_game_over:
 		return
 	is_game_over = true
-	AudioManager.play_sfx("defeat")
+	AudioManager.play_sfx("defeat", true)
 	
 	print(">>> THẤT BẠI - NHÀ CHÍNH SỤP ĐỔ! <<<")
 	for spawn_timer in spawn_timers:

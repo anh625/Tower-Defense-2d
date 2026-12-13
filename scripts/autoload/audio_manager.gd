@@ -84,8 +84,8 @@ func stop_bgm() -> void:
 # QUẢN LÝ HIỆU ỨNG ÂM THANH - SFX (SCRUM-71)
 # ==========================================
 
-## Phát hiệu ứng âm thanh theo tên sfx_name theo Class Diagram
-func play_sfx(sfx_name: String) -> void:
+## Phát hiệu ứng âm thanh; bật pause_bgm = true nếu muốn tạm dừng nhạc nền cho đến khi SFX chạy xong
+func play_sfx(sfx_name: String, pause_bgm: bool = false) -> void:
 	var path: String = SFX_SOUNDS.get(sfx_name, sfx_name)
 	if not ResourceLoader.exists(path):
 		return
@@ -93,16 +93,27 @@ func play_sfx(sfx_name: String) -> void:
 	var stream: AudioStream = load(path) as AudioStream
 	if not stream:
 		return
-		
+	
+	# Tìm player rảnh trong pool (hoặc dùng kênh đầu tiên nếu đầy)
+	var target_player: AudioStreamPlayer = sfx_pool[0]
 	for player in sfx_pool:
 		if not player.playing:
-			player.stream = stream
-			player.play()
-			return
+			target_player = player
+			break
 			
-	# Nếu tất cả kênh trong pool đều bận, ghi đè lên kênh đầu tiên
-	sfx_pool[0].stream = stream
-	sfx_pool[0].play()
+	target_player.stream = stream
+	target_player.play()
+	
+	# Nếu cần tạm dừng BGM trong lúc SFX này phát
+	if pause_bgm and bgm_player.playing:
+		bgm_player.stream_paused = true
+		# Chờ SFX chạy xong (hoặc bị dừng) rồi mới tiếp tục BGM
+		target_player.finished.connect(_on_jingle_finished, CONNECT_ONE_SHOT)
+
+
+func _on_jingle_finished() -> void:
+	if bgm_player and bgm_player.stream != null:
+		bgm_player.stream_paused = false
 
 func _on_tree_node_added(node: Node) -> void:
 	if node is BaseButton:
