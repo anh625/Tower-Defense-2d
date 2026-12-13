@@ -110,7 +110,7 @@ func update_skill_cooldowns(meteor_cd: float, freeze_cd: float) -> void:
 	# 1. Cập nhật UI nút Thiên thạch
 	var meteor_on_cd: bool = meteor_cd > 0.0
 	if btn_meteor:
-		btn_meteor.modulate = Color(0.275, 0.275, 0.275, 1.0) if meteor_on_cd else Color.WHITE
+		btn_meteor.modulate = Color(0.65, 0.65, 0.65, 1.0) if meteor_on_cd else Color.WHITE
 	if meteor_cooldown_overlay:
 		meteor_cooldown_overlay.visible = meteor_on_cd
 		meteor_cooldown_overlay.value = meteor_cd
@@ -121,7 +121,7 @@ func update_skill_cooldowns(meteor_cd: float, freeze_cd: float) -> void:
 	# 2. Cập nhật UI nút Đóng băng
 	var freeze_on_cd: bool = freeze_cd > 0.0
 	if btn_freeze:
-		btn_freeze.modulate = Color(0.275, 0.275, 0.275, 1.0) if freeze_on_cd else Color.WHITE
+		btn_freeze.modulate = Color(0.65, 0.65, 0.65, 1.0) if freeze_on_cd else Color.WHITE
 	if freeze_cooldown_overlay:
 		freeze_cooldown_overlay.visible = freeze_on_cd
 		freeze_cooldown_overlay.value = freeze_cd

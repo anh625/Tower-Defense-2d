@@ -278,6 +278,7 @@ func request_place_tower(world_pos: Vector2) -> bool:
 	var cell_pos = grid_system.world_to_cell(world_pos)
 	
 	if not grid_system.can_place_at(cell_pos):
+		cancel_preview()
 		print("[Xây dựng] Vị trí ô bị chặn hoặc không hợp lệ!")
 		return false
 	
