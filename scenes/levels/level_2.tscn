@@ -3,6 +3,30 @@
 [ext_resource type="PackedScene" uid="uid://iufq0tqtrv3w" path="res://scenes/levels/level_base.tscn" id="1_j2425"]
 [ext_resource type="TileSet" uid="uid://dbajxrtj2hkcy" path="res://resources/tile_set/tile_set_desert.tres" id="2_g2h2n"]
 [ext_resource type="Resource" uid="uid://5q3hekfs8jix" path="res://resources/data/levels/level_2_data.tres" id="2_ra442"]
+[ext_resource type="Texture2D" uid="uid://uwutwh8xrseq" path="res://assets/sprites/Enviroument tiles/Desert biome/cactuses/cactus(1).png" id="4_lkn2k"]
+[ext_resource type="Texture2D" uid="uid://c7nnxuofjvxxu" path="res://assets/sprites/Enviroument tiles/Desert biome/cactuses/cactus(2).png" id="5_sbygb"]
+[ext_resource type="Texture2D" uid="uid://deilhvwphhphv" path="res://assets/sprites/Enviroument tiles/Desert biome/cactuses/cactus(3).png" id="6_5niy6"]
+[ext_resource type="Texture2D" uid="uid://dvpkoc7wg0cpk" path="res://assets/sprites/Enviroument tiles/Desert biome/cactuses/cactus(4).png" id="7_wikm6"]
+[ext_resource type="Texture2D" uid="uid://rwo00ndtfscp" path="res://assets/sprites/Enviroument tiles/Desert biome/cactuses/cactus(5).png" id="8_1c1qw"]
+[ext_resource type="Texture2D" uid="uid://cjy6v1y1m63dn" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(1).png" id="9_1a10c"]
+[ext_resource type="Texture2D" uid="uid://ch3csgqo4opdt" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(2).png" id="10_mx6s3"]
+[ext_resource type="Texture2D" uid="uid://c1cjrprr64d8m" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(3).png" id="11_7d3nu"]
+[ext_resource type="Texture2D" uid="uid://bhauego2r3prk" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(4).png" id="12_r6ket"]
+[ext_resource type="Texture2D" uid="uid://cmfl8jhfhc1io" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(5).png" id="13_xworo"]
+[ext_resource type="Texture2D" uid="uid://b0jyctl1rjyr5" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(6).png" id="14_wwjag"]
+[ext_resource type="Texture2D" uid="uid://dyrq4un8imsc1" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(7).png" id="15_rvwo1"]
+[ext_resource type="Texture2D" uid="uid://b4ha23pl7uufo" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(8).png" id="16_yxkvy"]
+[ext_resource type="Texture2D" uid="uid://wjti7as7gcc8" path="res://assets/sprites/Enviroument tiles/Desert biome/desert decoration/sand_decoration(9).png" id="17_joiyc"]
+[ext_resource type="Texture2D" uid="uid://dwl11dh0rervu" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(1).png" id="18_tn15g"]
+[ext_resource type="Texture2D" uid="uid://cnywqhww3qf1u" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(2).png" id="19_oftal"]
+[ext_resource type="Texture2D" uid="uid://ca28p6kuanbfs" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(3).png" id="20_fqy8p"]
+[ext_resource type="Texture2D" uid="uid://bkt2ct56vnxd" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(4).png" id="21_s7kn7"]
+
+[sub_resource type="Curve2D" id="Curve2D_ra442"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 290.01367, 331.4507, 0, 0, 0, 0, 402.7798, 396.22183, 0, 0, 0, 0, 501.45013, 339.77844, 0, 0, 0, 0, 709.866, 449.8893, 0, 0, 0, 0, 853.8442, 369.3881, 0, 0, 0, 0, 956.5419, 421.20496, 0, 0, 0, 0, 1057.226, 368.46277, 0, 0, 0, 0, 1153.8827, 420.27966, 0, 0, 0, 0, 982.7197, 518.36163)
+}
+point_count = 9
 
 [sub_resource type="Curve2D" id="Curve2D_g2h2n"]
 _data = {
@@ -10,32 +34,118 @@ _data = {
 }
 point_count = 9
 
-[sub_resource type="Curve2D" id="Curve2D_ra442"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 237.00003, 315.00003, 0, 0, 0, 0, 351.00003, 383.00003, 0, 0, 0, 0, 450.00006, 325.00003, 0, 0, 0, 0, 652.00006, 441.00006, 0, 0, 0, 0, 801.0001, 355.00003, 0, 0, 0, 0, 901.0001, 413.00006, 0, 0, 0, 0, 1000.0001, 355.00003, 0, 0, 0, 0, 1101.0001, 413.00006, 0, 0, 0, 0, 926.0001, 514.00006)
-}
-point_count = 9
-
 [node name="Level2" unique_id=646251334 instance=ExtResource("1_j2425")]
 level_data = ExtResource("2_ra442")
 
 [node name="TileMapLayer" parent="." index="1" unique_id=1968430053]
-tile_map_data = PackedByteArray("AAACAAkAGQAAAAAAAAACAAoADgAAAAAAAAACAAsADgAAAAAAAAADAAcAGQAAAAAAAAADAAgAGQAAAAAAAAADAAkAGQAAAAAAAAADAAoAGQAAAAAAAAADAAsADQAAAAAAAAADAAwAFQAAAAAAAAADAA0AGQAAAAAAAAAEAAUAGQAAAAAAAAAEAAYAGQAAAAAAAAAEAAcAGQAAAAAAAAAEAAgAGQAAAAAAAAAEAAkAGQAAAAAAAAAEAAoAFAAAAAAAAAAEAAsADgAAAAAAAAAEAAwAGQAAAAAAAAAEAA0AGQAAAAAAAAAEAA4AGQAAAAAAAAAEAA8AGQAAAAAAAAAFAAMADgAAAAAAAAAFAAQAGQAAAAAAAAAFAAUAGQAAAAAAAAAFAAYAGQAAAAAAAAAFAAcAFgAAAAAAAAAFAAgAGQAAAAAAAAAFAAkAGQAAAAAAAAAFAAoAGQAAAAAAAAAFAAsADQAAAAAAAAAFAAwAEAAAAAAAAAAFAA0ADgAAAAAAAAAFAA4AGQAAAAAAAAAFAA8AGQAAAAAAAAAFABAAGQAAAAAAAAAFABEAGQAAAAAAAAAGAAQADgAAAAAAAAAGAAUAFwAAAAAAAAAGAAYADQAAAAAAAAAGAAcAGQAAAAAAAAAGAAgADgAAAAAAAAAGAAkAFwAAAAAAAAAGAAoADQAAAAAAAAAGAAsAGQAAAAAAAAAGAAwAGQAAAAAAAAAGAA0ADQAAAAAAAAAGAA4AEAAAAAAAAAAGAA8ADgAAAAAAAAAGABAAGQAAAAAAAAAGABEADQAAAAAAAAAGABIAFgAAAAAAAAAGABMADgAAAAAAAAAHAAYAGQAAAAAAAAAHAAcAGQAAAAAAAAAHAAgAGQAAAAAAAAAHAAkAGQAAAAAAAAAHAAoAGQAAAAAAAAAHAAsAFAAAAAAAAAAHAAwADQAAAAAAAAAHAA0AGQAAAAAAAAAHAA4AGQAAAAAAAAAHAA8AGQAAAAAAAAAHABAAFwAAAAAAAAAHABEAGQAAAAAAAAAHABIAGQAAAAAAAAAHABMADQAAAAAAAAAHABQAFQAAAAAAAAAIAAgAGQAAAAAAAAAIAAkAGQAAAAAAAAAIAAoAGQAAAAAAAAAIAAsAGQAAAAAAAAAIAAwADgAAAAAAAAAIAA0AFQAAAAAAAAAIAA4AGQAAAAAAAAAIAA8AGQAAAAAAAAAIABAAGQAAAAAAAAAIABEAGAAAAAAAAAAIABIADQAAAAAAAAAJAAoAGQAAAAAAAAAJAAsAFAAAAAAAAAAJAAwADQAAAAAAAAAJAA0AGQAAAAAAAAAJAA4AGQAAAAAAAAAJAA8ADQAAAAAAAAAJABAADQAAAAAAAAAKAAwADgAAAAAAAAAKAA0AFwAAAAAAAAAKAA4ADQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAACAAsADgAAAAAAAAADAAkAGQAAAAAAAAADAAoAGQAAAAAAAAADAAsADQAAAAAAAAADAAwAFQAAAAAAAAADAA0AGQAAAAAAAAAEAAcAGQAAAAAAAAAEAAgAGQAAAAAAAAAEAAkAGQAAAAAAAAAEAAoAFAAAAAAAAAAEAAsADgAAAAAAAAAEAAwAGQAAAAAAAAAEAA0AGQAAAAAAAAAEAA4AGQAAAAAAAAAEAA8AGQAAAAAAAAAFAAUAGQAAAAAAAAAFAAYAGQAAAAAAAAAFAAcAFgAAAAAAAAAFAAgAGQAAAAAAAAAFAAkAGQAAAAAAAAAFAAoAGQAAAAAAAAAFAAsADQAAAAAAAAAFAAwAEAAAAAAAAAAFAA0ADgAAAAAAAAAFAA4AGQAAAAAAAAAFAA8AGQAAAAAAAAAFABAAGQAAAAAAAAAFABEAGQAAAAAAAAAGAAQADgAAAAAAAAAGAAUAFwAAAAAAAAAGAAYADQAAAAAAAAAGAAcAGQAAAAAAAAAGAAgADgAAAAAAAAAGAAkAFwAAAAAAAAAGAAoADQAAAAAAAAAGAAsAGQAAAAAAAAAGAAwAGQAAAAAAAAAGAA0ADQAAAAAAAAAGAA4AEAAAAAAAAAAGAA8ADgAAAAAAAAAGABAAGQAAAAAAAAAGABEADQAAAAAAAAAGABIAFgAAAAAAAAAGABMADgAAAAAAAAAHAAYAGQAAAAAAAAAHAAcAGQAAAAAAAAAHAAgAGQAAAAAAAAAHAAkAGQAAAAAAAAAHAAoAGQAAAAAAAAAHAAsAFAAAAAAAAAAHAAwADQAAAAAAAAAHAA0AGQAAAAAAAAAHAA4AGQAAAAAAAAAHAA8AGQAAAAAAAAAHABAAFwAAAAAAAAAHABEAGQAAAAAAAAAHABIAGQAAAAAAAAAIAAgAGQAAAAAAAAAIAAkAGQAAAAAAAAAIAAoAGQAAAAAAAAAIAAsAGQAAAAAAAAAIAAwADgAAAAAAAAAIAA0AFQAAAAAAAAAIAA4AGQAAAAAAAAAIAA8AGQAAAAAAAAAIABAAGQAAAAAAAAAJAAoAGQAAAAAAAAAJAAsAFAAAAAAAAAAJAAwADQAAAAAAAAAJAA0AGQAAAAAAAAAJAA4AGQAAAAAAAAAKAAwADgAAAAAAAAACAAoADgAAAAAAAAADAAgAGQAAAAAAAAACAAkAGQAAAAAAAAAEAAYAGQAAAAAAAAADAAcAGQAAAAAAAAAFAAQAGQAAAAAAAAAEAAUAGQAAAAAAAAAFAAMADgAAAAAAAAAHABMADQAAAAAAAAAHABQAFQAAAAAAAAAIABEAGAAAAAAAAAAIABIADQAAAAAAAAAJAA8ADQAAAAAAAAAJABAADQAAAAAAAAAKAA0AFwAAAAAAAAAKAA4ADQAAAAAAAAA=")
 tile_set = ExtResource("2_g2h2n")
 
-[node name="EnemyPath2" type="Path2D" parent="." index="2" unique_id=446404928]
-z_index = 1
-curve = SubResource("Curve2D_g2h2n")
+[node name="Cactus" type="Node2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="0" unique_id=2053722754]
+y_sort_enabled = true
+
+[node name="Cactus(1)" type="Sprite2D" parent="TowersContainer/BonusUIs/Cactus" index="0" unique_id=2012827583]
+position = Vector2(805, 322)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_lkn2k")
+
+[node name="Cactus(2)" type="Sprite2D" parent="TowersContainer/BonusUIs/Cactus" index="1" unique_id=1965679343]
+position = Vector2(357, 396)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_sbygb")
+
+[node name="Cactus(3)" type="Sprite2D" parent="TowersContainer/BonusUIs/Cactus" index="2" unique_id=578452192]
+position = Vector2(898, 423)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_5niy6")
+
+[node name="Cactus(4)" type="Sprite2D" parent="TowersContainer/BonusUIs/Cactus" index="3" unique_id=972418461]
+position = Vector2(568, 226)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_wikm6")
+
+[node name="Cactus(5)" type="Sprite2D" parent="TowersContainer/BonusUIs/Cactus" index="4" unique_id=311449445]
+position = Vector2(591, 371)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("8_1c1qw")
+
+[node name="SandDecoration" type="Node2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="1" unique_id=124216240]
+y_sort_enabled = true
+
+[node name="SandDecoration(1)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="0" unique_id=1298512772]
+position = Vector2(750, 570)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_1a10c")
+
+[node name="SandDecoration(2)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="1" unique_id=177153666]
+position = Vector2(844, 441)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_mx6s3")
+
+[node name="SandDecoration(3)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="2" unique_id=1397024391]
+position = Vector2(534, 148)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_7d3nu")
+
+[node name="SandDecoration(4)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="3" unique_id=624946635]
+position = Vector2(293, 296)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_r6ket")
+
+[node name="SandDecoration(5)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="4" unique_id=1389605475]
+position = Vector2(489, 406)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_xworo")
+
+[node name="SandDecoration(6)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="5" unique_id=1469105175]
+position = Vector2(912, 293)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_wwjag")
+
+[node name="SandDecoration(7)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="6" unique_id=556980095]
+position = Vector2(418, 236)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_rvwo1")
+
+[node name="SandDecoration(8)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="7" unique_id=1740272722]
+position = Vector2(749, 219)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_yxkvy")
+
+[node name="SandDecoration(9)" type="Sprite2D" parent="TowersContainer/BonusUIs/SandDecoration" index="8" unique_id=984676487]
+position = Vector2(553, 325)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_joiyc")
+
+[node name="StoneSand" type="Node2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="2" unique_id=1382514734]
+y_sort_enabled = true
+
+[node name="StoneSand(1)" type="Sprite2D" parent="TowersContainer/BonusUIs/StoneSand" index="0" unique_id=1247882528]
+position = Vector2(541, 512)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("18_tn15g")
+
+[node name="StoneSand(2)" type="Sprite2D" parent="TowersContainer/BonusUIs/StoneSand" index="1" unique_id=1529916778]
+position = Vector2(706, 492)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("19_oftal")
+
+[node name="StoneSand(3)" type="Sprite2D" parent="TowersContainer/BonusUIs/StoneSand" index="2" unique_id=1551774161]
+position = Vector2(961, 352)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("20_fqy8p")
+
+[node name="StoneSand(4)" type="Sprite2D" parent="TowersContainer/BonusUIs/StoneSand" index="3" unique_id=1782481143]
+position = Vector2(443, 298)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("21_s7kn7")
 
 [node name="EnemyPath" parent="." index="3" unique_id=2078967344]
 curve = SubResource("Curve2D_ra442")
 
-[node name="SpawnTimer2" type="Timer" parent="." index="4" unique_id=270419953 groups=["spawn_timers"]]
+[node name="EnemyPath2" type="Path2D" parent="." index="4" unique_id=446404928]
+z_index = 1
+curve = SubResource("Curve2D_g2h2n")
+
+[node name="SpawnTimer2" type="Timer" parent="." index="6" unique_id=270419953 groups=["spawn_timers"]]
 one_shot = true
-
-[node name="TowerPanel" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="0" unique_id=646288814 node_paths=PackedStringArray("grid_system", "level_node")]
-grid_system = NodePath("../../GridSystem")
-level_node = NodePath("../..")
-
-[node name="SettingsPopup" parent="HUD" parent_id_path=PackedInt32Array(1133417873) index="3" unique_id=2017878386]
-visible = false
