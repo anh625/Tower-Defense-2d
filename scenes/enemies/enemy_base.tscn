@@ -55,6 +55,7 @@ theme_override_constants/separation = -5
 alignment = 1
 
 [node name="DebuffRow" type="GridContainer" parent="StatusBarContainer" unique_id=1970730661]
+z_index = 2
 custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -73,12 +74,13 @@ theme_override_constants/separation = -30
 alignment = 1
 
 [node name="HitShieldBadge" type="TextureRect" parent="StatusBarContainer/HealthRow" unique_id=369514484]
-z_index = 1
+z_index = 3
 layout_mode = 2
 texture = ExtResource("3_qa0nx")
 expand_mode = 2
 
 [node name="HitShieldLabel" type="Label" parent="StatusBarContainer/HealthRow/HitShieldBadge" unique_id=1665494204]
+z_index = 2
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -99,6 +101,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HpProgressBar" type="ProgressBar" parent="StatusBarContainer/HealthRow" unique_id=1114980641]
+z_index = 1
 custom_minimum_size = Vector2(60, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -107,12 +110,13 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_pkqou")
 show_percentage = false
 
 [node name="HitArmorBadge" type="TextureRect" parent="StatusBarContainer/HealthRow" unique_id=1801375659]
-z_index = 1
+z_index = 4
 layout_mode = 2
 texture = ExtResource("4_xdb20")
 expand_mode = 2
 
 [node name="HitArmorLabel" type="Label" parent="StatusBarContainer/HealthRow/HitArmorBadge" unique_id=1523231361]
+z_index = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -133,6 +137,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BuffRow" type="GridContainer" parent="StatusBarContainer" unique_id=152929913]
+z_index = 2
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 4

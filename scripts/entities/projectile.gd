@@ -28,61 +28,148 @@ var percent_hp_dmg_bonus: float = 0.0   # dmg tăng theo % max hp
 var cap_percent_hp_dmg_bonus: float = 0.0 
 
 @onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
+@onready var trail_particles: CPUParticles2D = get_node_or_null("TrailParticles")
 
+## Biến phục vụ Object Pooling
+var source_scene: PackedScene = null
+var target_spawn_id: int = -1
+var is_active: bool = false
+
+var _base_speed: float = 650.0
+var _base_sprite_scale: Vector2 = Vector2.ONE
+var _base_sprite_modulate: Color = Color.WHITE
+var _slash_tween: Tween = null
 
 func _ready() -> void:
-	if is_sword_slash:
-		_execute_sword_slash_aoe()
-		return
+	_base_speed = speed
+	if sprite:
+		_base_sprite_scale = sprite.scale
+		_base_sprite_modulate = sprite.modulate
 
 	if not area_entered.is_connected(_on_area_entered):
 		area_entered.connect(_on_area_entered)
-		
+
+	# Chờ tower.gd gán xong chỉ số rồi gọi activate()
+	set_physics_process(false)
+
+## Kích hoạt đạn sau khi lấy từ ObjectPool và đã gán đủ thuộc tính từ tower.gd
+func activate() -> void:
+	is_active = true
+	visible = true
+
+	# 1. Luôn khôi phục ngoại hình gốc trước khi áp hiệu ứng mới
+	if sprite:
+		sprite.scale = _base_sprite_scale
+		sprite.modulate = _base_sprite_modulate
+
+	# 2. Nhánh KIẾM KHÍ (Tháp Kiếm / Doanh Trại): Bung AoE tại chỗ, không bay
+	if is_sword_slash:
+		set_physics_process(false)
+		set_deferred("monitoring", false)
+		if trail_particles:
+			trail_particles.emitting = false
+		_execute_sword_slash_aoe()
+		return
+
+	# 3. Nhánh ĐẠN BAY (Tháp Cung & Tháp Pháp Sư): Áp ngoại hình theo Crit / Level
 	if is_crit and sprite:
-		sprite.scale *= 1.35
+		sprite.scale = _base_sprite_scale * 1.35
 		sprite.modulate = Color(1.0, 0.85, 0.2, 1.0)
 	elif is_wizard_magic and sprite:
 		if wizard_level == 2:
-			sprite.scale *= 1.2
-			sprite.modulate = Color(0.5, 0.85, 1.0, 1.0) # Cầu phép xanh lam sáng ở Lv2
+			sprite.scale = _base_sprite_scale * 1.2
+			sprite.modulate = Color(0.5, 0.85, 1.0, 1.0)
 		elif wizard_level >= 3:
-			sprite.scale *= 1.4
-			sprite.modulate = Color(0.9, 0.35, 1.0, 1.0) # Cầu Tinh Vân tím rực ở Lv3
+			sprite.scale = _base_sprite_scale * 1.4
+			sprite.modulate = Color(0.9, 0.35, 1.0, 1.0)
+
+	# Xoay mũi đạn hướng ngay về mục tiêu từ frame đầu tiên
+	if is_instance_valid(target):
+		rotation = (target.global_position - global_position).angle()
+
+	# Khởi động lại vệt sáng đuôi đạn sau khi đã đặt global_position mới
+	if trail_particles:
+		trail_particles.restart()
+		trail_particles.emitting = true
+
+	set_physics_process(true)
+	set_deferred("monitoring", true)
 
 
-func _physics_process(delta: float) -> void:
-	if is_sword_slash:
-		return
-		
-	if not is_instance_valid(target) or target.is_dead:
-		queue_free()
-		return
+## Đưa đạn về trạng thái ngủ và reset sạch toàn bộ thuộc tính trước khi cất vào Pool
+func deactivate() -> void:
+	is_active = false
+	visible = false
+	set_physics_process(false)
+	set_deferred("monitoring", false)
+
+	if _slash_tween and _slash_tween.is_valid():
+		_slash_tween.kill()
+	_slash_tween = null
+
+	if trail_particles:
+		trail_particles.emitting = false
+
+	# Reset toàn bộ chỉ số của cả 3 loại tháp về mặc định
+	speed = _base_speed
+	damage = 10.0
+	target = null
+	target_spawn_id = -1
+
+	is_crit = false
+	apply_hit_armor = false
+
+	is_sword_slash = false
+	slash_level = 1
+	slash_radius = 65.0
+	max_slash_targets = 3
+
+	is_wizard_magic = false
+	wizard_level = 1
+	armor_penetration = 0.0
+	magic_splash_radius = 0.0
+	magic_splash_ratio = 0.5
+	applies_nebula_burn = false
+	percent_hp_dmg_bonus = 0.0
+	cap_percent_hp_dmg_bonus = 0.0
 	
+func _physics_process(delta: float) -> void:
+	if not is_active or is_sword_slash:
+		return
+
+	if not is_instance_valid(target) or target.is_dead or target.spawn_id != target_spawn_id:
+		ObjectPool.return_projectile(self)
+		return
+
 	var target_pos: Vector2 = target.global_position
 	var direction: Vector2 = (target_pos - global_position).normalized()
-	
+
 	global_position += direction * speed * delta
 	rotation = direction.angle()
 
 
 func set_target(enemy: Enemy) -> void:
 	target = enemy
+	target_spawn_id = enemy.spawn_id if is_instance_valid(enemy) else -1
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if is_sword_slash:
+	if not is_active or is_sword_slash:
 		return
 	var enemy: Enemy = area.get_owner() as Enemy
 	if not enemy:
 		enemy = area.get_parent() as Enemy
-		
-	if enemy and enemy == target and not enemy.is_dead:
+
+	if enemy and enemy == target and not enemy.is_dead and enemy.spawn_id == target_spawn_id:
 		hit_target(enemy)
 
 
 ## Xử lý khi đạn chạm mục tiêu chính (Cung Thủ & Pháp Sư)
 func hit_target(enemy: Enemy) -> void:
-		
+	if not is_active:
+		return
+	is_active = false
+	
 	AudioManager.play_sfx("projectile_hit")
 	var final_damage: float = damage
 	if apply_hit_armor:
@@ -97,7 +184,7 @@ func hit_target(enemy: Enemy) -> void:
 		enemy.take_damage(final_damage, armor_penetration)
 		_spawn_hit_vfx(global_position, Vector2(0.7, 0.7), Color(1.0, 0.6, 0.1, 1.0))
 		
-	queue_free()
+	ObjectPool.return_projectile(self)
 
 
 ## Xử lý Nổ lan (Lv2) và Hủy Diệt Tinh Vân + Giật năng lượng (Lv3) của Tháp Pháp Sư
@@ -137,46 +224,37 @@ func _handle_wizard_magic_impact(main_enemy: Enemy, main_damage: float) -> void:
 							other.apply_nebula_burn(0.03, 2.5)
 
 
-## Vẽ tia sét năng lượng Tinh Vân nối từ mục tiêu chính sang mục tiêu phụ ở Level 3
+## Vẽ tia sét năng lượng Tinh Vân nối từ mục tiêu chính sang mục tiêu phụ ở Level 3 (qua ObjectPool)
 func _spawn_nebula_lightning_line(from_pos: Vector2, to_pos: Vector2) -> void:
-	var line := Line2D.new()
-	line.width = 4.0
-	line.default_color = Color(0.95, 0.4, 1.0, 0.95)
-	var mid_pos: Vector2 = (from_pos + to_pos) * 0.5 + Vector2(randf_range(-14.0, 14.0), randf_range(-14.0, 14.0))
-	line.add_point(from_pos)
-	line.add_point(mid_pos)
-	line.add_point(to_pos)
-	
-	var scene_root = get_tree().current_scene
-	if scene_root:
-		scene_root.add_child(line)
-		var tween: Tween = line.create_tween()
-		tween.tween_property(line, "modulate:a", 0.0, 0.22)
-		tween.tween_callback(line.queue_free)
+	ObjectPool.spawn_lightning_vfx(from_pos, to_pos, Color(0.95, 0.4, 1.0, 0.95), 0.22)
 
 
 ## Xử lý nhát chém Kiếm Khí AoE của Hiệp sĩ theo 3 Level
 func _execute_sword_slash_aoe() -> void:
 	AudioManager.play_sfx("projectile_hit")
 	
+	if _slash_tween and _slash_tween.is_valid():
+		_slash_tween.kill()
+
 	if sprite:
-		#print("da chem kiem y")
-		var start_scale: Vector2 = sprite.scale
+		var start_scale: Vector2 = _base_sprite_scale
 		if slash_level == 2:
 			sprite.modulate = Color(0.4, 0.9, 1.0, 1.0)
 			start_scale *= 1.25
 		elif slash_level >= 3:
 			sprite.modulate = Color(1.0, 0.55, 0.15, 1.0)
 			start_scale *= 1.5
-			
+
 		sprite.scale = start_scale * 0.5
-		var tween: Tween = create_tween()
-		tween.set_parallel(true)
-		tween.tween_property(sprite, "scale", start_scale * 1.35, 0.2)
-		tween.tween_property(sprite, "modulate:a", 0.0, 0.22)
-		tween.chain().tween_callback(queue_free)
+		_slash_tween = create_tween()
+		_slash_tween.set_parallel(true)
+		_slash_tween.tween_property(sprite, "scale", start_scale * 1.35, 0.2)
+		_slash_tween.tween_property(sprite, "modulate:a", 0.0, 0.22)
+		_slash_tween.chain().tween_callback(func(): ObjectPool.return_projectile(self))
 	else:
-		get_tree().create_timer(0.1).timeout.connect(queue_free)
+		_slash_tween = create_tween()
+		_slash_tween.tween_interval(0.1)
+		_slash_tween.tween_callback(func(): ObjectPool.return_projectile(self))
 
 	var hit_enemies: Array[Enemy] = []
 	if is_instance_valid(target) and not target.is_dead:
@@ -212,9 +290,10 @@ func _execute_sword_slash_aoe() -> void:
 		if slash_level >= 3:
 			e.apply_freeze(0.01, 0.8)
 			var enemy_ref: WeakRef = weakref(e)
+			var enemy_spawn_id: int = e.spawn_id
 			get_tree().create_timer(0.8).timeout.connect(func():
 				var valid_e: Enemy = enemy_ref.get_ref() as Enemy
-				if is_instance_valid(valid_e) and not valid_e.is_dead:
+				if is_instance_valid(valid_e) and not valid_e.is_dead and valid_e.spawn_id == enemy_spawn_id:
 					valid_e.apply_freeze(0.55, 2.0)
 			)
 		elif slash_level == 2:
@@ -223,16 +302,7 @@ func _execute_sword_slash_aoe() -> void:
 			e.apply_freeze(0.75, 1.2)
 
 func _spawn_hit_vfx(pos: Vector2, fx_scale: Vector2, fx_color: Color) -> void:
-	if not ResourceLoader.exists(EXPLOSION_FX_PATH):
-		return
-	var fx_scene: PackedScene = load(EXPLOSION_FX_PATH) as PackedScene
-	if fx_scene:
-		var fx: CPUParticles2D = fx_scene.instantiate() as CPUParticles2D
-		fx.global_position = pos
-		if is_crit:
-			fx.scale = Vector2(1.1, 1.1)
-			fx.color = Color(1.0, 0.8, 0.1, 1.0)
-		else:
-			fx.scale = fx_scale
-			fx.color = fx_color
-		get_tree().current_scene.add_child(fx)
+	if is_crit:
+		ObjectPool.spawn_explosion_vfx(pos, Vector2(1.1, 1.1), Color(1.0, 0.8, 0.1, 1.0))
+	else:
+		ObjectPool.spawn_explosion_vfx(pos, fx_scale, fx_color)

@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 AudioManager="*uid://ipl874dehflg"
 SaveManager="*uid://b26d8upf8narp"
+ObjectPool="*uid://bs3exblp8wysu"
 
 [display]
 
