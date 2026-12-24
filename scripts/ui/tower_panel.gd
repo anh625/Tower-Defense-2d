@@ -142,7 +142,7 @@ func select_tower(tower: Tower) -> void:
 	if upgrade_popup:
 		upgrade_popup.visible = true
 		# Luôn đảm bảo Popup vẽ nổi lên trên mọi tháp và quái vật
-		upgrade_popup.z_index = 100
+		#upgrade_popup.z_index = 100
 		
 		# Ép контейner tính lại kích thước chuẩn ngay sau khi đổi text
 		upgrade_popup.reset_size()

@@ -71,6 +71,8 @@ func _ready() -> void:
 		_setup_knight_guards()
 		_update_range_shape()
 		_update_visual() # Cập nhật hình ảnh ban đầu cho Level 1
+		if data.projectile_scene:
+			ObjectPool.prewarm_projectiles(data.projectile_scene, 5)
 
 func _physics_process(delta: float) -> void:
 	# Đếm ngược thời gian hồi đòn
@@ -229,8 +231,10 @@ func shoot() -> void:
 func _spawn_wizard_orb(target_enemy: Enemy) -> void:
 	if not is_instance_valid(target_enemy) or target_enemy.is_dead:
 		return
-		
-	var orb = data.projectile_scene.instantiate() as Projectile
+		#
+	#var orb = data.projectile_scene.instantiate() as Projectile
+	var parent_node: Node = get_tree().current_scene if get_tree().current_scene else get_parent()
+	var orb: Projectile = ObjectPool.get_projectile(data.projectile_scene, parent_node)
 	if not orb:
 		return
 		
@@ -267,13 +271,8 @@ func _spawn_wizard_orb(target_enemy: Enemy) -> void:
 			
 	orb.set_target(target_enemy)
 	
-	var level_node = get_tree().current_scene
-	if level_node:
-		level_node.add_child(orb)
-	else:
-		get_parent().add_child(orb)
-		
-				
+	orb.activate()
+
 ## Hiệp sĩ lướt nhanh (Dash) ra chém Kiếm khí AoE rồi lướt lùi về chân tháp
 func _perform_barrack_strike(target_enemy: Enemy) -> void:
 	if not is_instance_valid(target_enemy) or target_enemy.is_dead:
@@ -305,12 +304,15 @@ func _perform_barrack_strike(target_enemy: Enemy) -> void:
 	
 	# Dùng WeakRef để giữ tham chiếu an toàn nếu quái chết trong lúc Hiệp sĩ đang lướt tới
 	var target_ref: WeakRef = weakref(target_enemy)
-	
-	# Bước 1 (Xung kích 0.1s) -> Bước 2 (Tung Kiếm Khí) -> Bước 3 (Thu về 0.14s)
+	var target_spawn_id: int = target_enemy.spawn_id # <-- Thêm dòng này
+
 	var tween: Tween = create_tween()
 	tween.tween_property(attacker, "position", strike_pos, 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func():
 		var valid_enemy: Enemy = target_ref.get_ref() as Enemy
+		# Nếu quái đã chết hoặc vừa bị tái chế thành con khác -> truyền null để tự tìm quái khác trong tầm
+		if not is_instance_valid(valid_enemy) or valid_enemy.is_dead or valid_enemy.spawn_id != target_spawn_id:
+			valid_enemy = null
 		_spawn_sword_slash_at(valid_enemy)
 	)
 	tween.tween_property(attacker, "position", home_pos, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -325,14 +327,15 @@ func _spawn_sword_slash_at(target_enemy: Enemy) -> void:
 		if not is_instance_valid(target_enemy) or target_enemy.is_dead:
 			return
 			
-	var slash = data.projectile_scene.instantiate() as Projectile
+	var parent_node: Node = get_tree().current_scene if get_tree().current_scene else get_parent()
+	var slash: Projectile = ObjectPool.get_projectile(data.projectile_scene, parent_node)
 	if not slash:
 		return
 		
 	slash.is_sword_slash = true
 	slash.slash_level = current_level
 	slash.damage = get_current_damage()
-	slash.target = target_enemy
+	slash.set_target(target_enemy)
 	slash.global_position = target_enemy.global_position
 	
 	# Xoay vệt chém hướng từ tháp về phía quái
@@ -350,11 +353,7 @@ func _spawn_sword_slash_at(target_enemy: Enemy) -> void:
 			slash.max_slash_targets = 6
 			slash.slash_radius = 130.0
 			
-	var level_node = get_tree().current_scene
-	if level_node:
-		level_node.add_child(slash)
-	else:
-		get_parent().add_child(slash)
+	slash.activate()
 
 
 ## Hàm sinh mũi tên riêng cho Tháp Cung Thủ (Xử lý Crit Lv2+ và Diệt quái nhanh Lv3)
@@ -362,7 +361,8 @@ func _spawn_archer_arrow(target_enemy: Enemy, pos_offset: Vector2) -> void:
 	if not is_instance_valid(target_enemy) or target_enemy.is_dead:
 		return
 		
-	var proj = data.projectile_scene.instantiate() as Projectile
+	var parent_node: Node = get_tree().current_scene if get_tree().current_scene else get_parent()
+	var proj: Projectile = ObjectPool.get_projectile(data.projectile_scene, parent_node)
 	if not proj:
 		return
 		
@@ -383,11 +383,7 @@ func _spawn_archer_arrow(target_enemy: Enemy, pos_offset: Vector2) -> void:
 		
 	proj.set_target(target_enemy)
 	
-	var level_node = get_tree().current_scene
-	if level_node:
-		level_node.add_child(proj)
-	else:
-		get_parent().add_child(proj)
+	proj.activate()
 
 ## Tìm mục tiêu phụ gần mục tiêu chính cho phát bắn thứ 2 ở Level 3
 func _get_secondary_target(primary_target: Enemy) -> Enemy:
@@ -410,19 +406,16 @@ func _get_secondary_target(primary_target: Enemy) -> Enemy:
 
 ## Hàm bắn mặc định cho các tháp khác
 func _spawn_default_projectile(target_enemy: Enemy) -> void:
-	var proj = data.projectile_scene.instantiate() as Projectile
+	if not is_instance_valid(target_enemy) or target_enemy.is_dead: return
+	var parent_node: Node = get_tree().current_scene if get_tree().current_scene else get_parent()
+	var proj: Projectile = ObjectPool.get_projectile(data.projectile_scene, parent_node)
 	if not proj:
 		return
 	var spawn_pos: Vector2 = muzzle_marker.global_position if muzzle_marker else global_position
 	proj.global_position = spawn_pos
 	proj.damage = get_current_damage()
 	proj.set_target(target_enemy)
-	
-	var level_node = get_tree().current_scene
-	if level_node:
-		level_node.add_child(proj)
-	else:
-		get_parent().add_child(proj)
+	proj.activate()
 
 ## Đổi hình ảnh Tháp và Giáp trụ của Hiệp sĩ theo cấp độ hiện tại (Level 1 -> 2 -> 3)
 func _update_visual() -> void:

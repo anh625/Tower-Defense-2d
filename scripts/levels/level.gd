@@ -157,7 +157,8 @@ func _ready() -> void:
 ## Khởi tạo trạng thái ban đầu của màn chơi
 func initialize_level(data: LevelData) -> void:
 	level_data = data
-	
+	if enemy_base_scene:
+		ObjectPool.prewarm_enemies(enemy_base_scene, 30)
 	current_hp = data.starting_base_hp
 	#$HpLabel.text = "HP: " + str(current_hp)
 	
@@ -329,35 +330,36 @@ func spawn_single_enemy(sub_wave: SubWaveData) -> void:
 	if enemy_paths.is_empty():
 		push_error("[Level] Không tìm thấy Path2D nào trong màn chơi!")
 		return
-		
-	var enemy_instance = enemy_base_scene.instantiate() as Enemy
-	if not enemy_instance:
-		return
-		
-	if sub_wave and sub_wave.enemy_data:
-		enemy_instance.data = sub_wave.enemy_data
-	else:
+	if not sub_wave or not sub_wave.enemy_data:
 		push_error("[Level] SubWaveData chưa được gán EnemyData (.tres)!")
-		
+		return
+
 	var path_idx: int = clampi(sub_wave.path_spawn_index, 0, enemy_paths.size() - 1)
 	var target_path: Path2D = enemy_paths[path_idx]
-	
-	# Kiểm tra Curve2D trước khi add_child để tránh lỗi C++ curve.cpp:973
+
+	# Kiểm tra Curve2D TRƯỚC khi rút quái khỏi Pool để tránh lỗi C++ curve.cpp:973
 	if not target_path.curve or target_path.curve.point_count < 2 or target_path.curve.get_baked_length() <= 0.0:
 		push_error("[Level] Lỗi đường đi tại node '%s' (path_spawn_index = %d): Curve rỗng hoặc dưới 2 điểm!" % [target_path.name, path_idx])
-		enemy_instance.queue_free()
 		return
-		
+
 	if target_path.curve.get_point_position(0).is_equal_approx(target_path.curve.get_point_position(1)):
 		push_error("[Level] Node '%s' (path_spawn_index = %d) bị trùng 2 điểm đầu tiên tại tọa độ %s!" % [target_path.name, path_idx, target_path.curve.get_point_position(0)])
-		enemy_instance.queue_free()
 		return
-		
-	target_path.add_child(enemy_instance)
-	
-	enemy_instance.died.connect(_on_enemy_died)
-	enemy_instance.reached_base.connect(_on_enemy_reached_base)
-	
+
+	# Lấy quái từ ObjectPool (hàm đã tự add_child vào target_path)
+	var enemy_instance: Enemy = ObjectPool.get_enemy(enemy_base_scene, target_path)
+	if not enemy_instance:
+		return
+
+	# Kích hoạt, nạp EnemyData mới và reset sạch mọi trạng thái cũ
+	enemy_instance.activate(sub_wave.enemy_data)
+
+	# BẮT BUỘC kiểm tra is_connected để không bị cộng vàng / trừ bộ đếm 2 lần ở wave sau
+	if not enemy_instance.died.is_connected(_on_enemy_died):
+		enemy_instance.died.connect(_on_enemy_died)
+	if not enemy_instance.reached_base.is_connected(_on_enemy_reached_base):
+		enemy_instance.reached_base.connect(_on_enemy_reached_base)
+
 	alive_enemies_count += 1
 	alive_enemies_changed.emit(alive_enemies_count)
 
@@ -508,7 +510,9 @@ func calculate_stars() -> int:
 func show_result_popup(is_victory: bool, stars: int) -> void:
 	if not result_popup:
 		return
-		
+	var tower_panel := find_child("TowerPanel", true, false)
+	if tower_panel and tower_panel.has_method("deselect_tower"):
+		tower_panel.deselect_tower()
 	result_popup.visible = true
 	get_tree().paused = true
 	
@@ -627,3 +631,6 @@ func _set_bus_volume_linear(bus_name: String, linear_val: float) -> void:
 	else:
 		AudioServer.set_bus_mute(bus_idx, false)
 		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(linear_val))
+
+func _exit_tree() -> void:
+	ObjectPool.clear_all()

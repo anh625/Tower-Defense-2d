@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Resource_mhluo"]
 script = ExtResource("3_ptg6o")
 enemy_data = ExtResource("4_s4dua")
-enemy_count = 1
+enemy_count = 40
 metadata/_custom_type_script = "uid://cg5qc0k6ax4ft"
 
 [sub_resource type="Resource" id="Resource_jivuj"]
@@ -19,5 +19,6 @@ metadata/_custom_type_script = "uid://t327orvwtonh"
 [resource]
 script = ExtResource("1_n0s44")
 starting_gold = 10000
+starting_base_hp = 9999
 wave_configuration = Array[ExtResource("2_d3and")]([SubResource("Resource_jivuj")])
 metadata/_custom_type_script = "uid://df8jbem2nwe7l"

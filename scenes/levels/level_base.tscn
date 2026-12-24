@@ -28,6 +28,48 @@ _data = {
 }
 point_count = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioey5"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.07058824, 0.09411765, 0.14901961, 0.8509804)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22745098, 0.3137255, 0.47058824, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vve2"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16862746, 0.5411765, 0.24313726, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31764707, 0.8117647, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.105882354, 0.36862746, 0.16470589, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="InputEventAction" id="InputEventAction_morta"]
+action = &"space_key"
+
+[sub_resource type="Shortcut" id="Shortcut_morta"]
+events = [SubResource("InputEventAction_morta")]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2afm"]
 content_margin_left = 3.0
 content_margin_top = 3.0
@@ -90,48 +132,6 @@ events = [SubResource("InputEventAction_p3ew5")]
 shader = ExtResource("10_ioey5")
 shader_parameter/radius = 0.14
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioey5"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(0.07058824, 0.09411765, 0.14901961, 0.8509804)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.22745098, 0.3137255, 0.47058824, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vve2"]
-content_margin_left = 16.0
-content_margin_top = 10.0
-content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(0.16862746, 0.5411765, 0.24313726, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.31764707, 0.8117647, 0.4, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0.105882354, 0.36862746, 0.16470589, 1)
-shadow_size = 1
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="InputEventAction" id="InputEventAction_morta"]
-action = &"space_key"
-
-[sub_resource type="Shortcut" id="Shortcut_morta"]
-events = [SubResource("InputEventAction_morta")]
-
 [sub_resource type="InputEventAction" id="InputEventAction_wj30t"]
 action = &"escape_key"
 
@@ -190,6 +190,90 @@ one_shot = true
 [node name="GridSystem" parent="." unique_id=522242352 instance=ExtResource("19_ioey5")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1133417873]
+
+[node name="TopHudBar" type="PanelContainer" parent="HUD" unique_id=299663255]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -618.5
+offset_top = 12.0
+offset_right = 318.5
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ioey5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopHudBar" unique_id=1761927139]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="WaveGroup2" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=727643769]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnemyIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/WaveGroup2" unique_id=491705250]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("10_x2afm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/WaveGroup2" unique_id=441713108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+text = "ENEMY: 100"
+
+[node name="WaveGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1514049882]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WaveIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/WaveGroup" unique_id=744105958]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("10_p3ew5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WaveLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/WaveGroup" unique_id=456152504]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45490196, 0.7529412, 0.9882353, 1)
+text = "Wave: 0/0"
+
+[node name="GoldGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1323182049]
+layout_mode = 2
+
+[node name="GoldIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/GoldGroup" unique_id=740364813]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("11_x2afm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GoldLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/GoldGroup" unique_id=1610061813]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
+text = "Gold: 250"
+
+[node name="HpGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1712697112]
+layout_mode = 2
+
+[node name="HpIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/HpGroup" unique_id=1357689941]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("12_1vve2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HpLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/HpGroup" unique_id=1818006132]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.41960785, 0.41960785, 1)
+text = "HP: 20"
+
+[node name="EarlyWaveBtn" type="Button" parent="HUD/TopHudBar/HBoxContainer" unique_id=1118372598]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1vve2")
+shortcut = SubResource("Shortcut_morta")
+text = "Gọi Wave Sớm"
 
 [node name="TowerPanel" parent="HUD" unique_id=646288814 node_paths=PackedStringArray("grid_system", "level_node") instance=ExtResource("20_4vntt")]
 grid_system = NodePath("../../GridSystem")
@@ -331,90 +415,6 @@ offset_bottom = 765.0
 alignment = 1
 
 [node name="AoEReticle" type="Node2D" parent="HUD/SkillHUD" unique_id=347950360]
-
-[node name="TopHudBar" type="PanelContainer" parent="HUD" unique_id=299663255]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -618.5
-offset_top = 12.0
-offset_right = 318.5
-offset_bottom = 78.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ioey5")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopHudBar" unique_id=1761927139]
-layout_mode = 2
-theme_override_constants/separation = 28
-alignment = 1
-
-[node name="WaveGroup2" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=727643769]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="EnemyIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/WaveGroup2" unique_id=491705250]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-texture = ExtResource("10_x2afm")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="EnemyLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/WaveGroup2" unique_id=441713108]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
-text = "ENEMY: 100"
-
-[node name="WaveGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1514049882]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="WaveIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/WaveGroup" unique_id=744105958]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-texture = ExtResource("10_p3ew5")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="WaveLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/WaveGroup" unique_id=456152504]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45490196, 0.7529412, 0.9882353, 1)
-text = "Wave: 0/0"
-
-[node name="GoldGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1323182049]
-layout_mode = 2
-
-[node name="GoldIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/GoldGroup" unique_id=740364813]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-texture = ExtResource("11_x2afm")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="GoldLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/GoldGroup" unique_id=1610061813]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
-text = "Gold: 250"
-
-[node name="HpGroup" type="HBoxContainer" parent="HUD/TopHudBar/HBoxContainer" unique_id=1712697112]
-layout_mode = 2
-
-[node name="HpIcon" type="TextureRect" parent="HUD/TopHudBar/HBoxContainer/HpGroup" unique_id=1357689941]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-texture = ExtResource("12_1vve2")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="HpLabel" type="Label" parent="HUD/TopHudBar/HBoxContainer/HpGroup" unique_id=1818006132]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.41960785, 0.41960785, 1)
-text = "HP: 20"
-
-[node name="EarlyWaveBtn" type="Button" parent="HUD/TopHudBar/HBoxContainer" unique_id=1118372598]
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_1vve2")
-shortcut = SubResource("Shortcut_morta")
-text = "Gọi Wave Sớm"
 
 [node name="Pause" type="TextureButton" parent="HUD" unique_id=1588682197]
 offset_right = 80.0
