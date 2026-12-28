@@ -20,7 +20,7 @@ var is_targeting_meteor: bool = false
 
 func _ready() -> void:
 	# Tự động tìm SkillManager trong Level nếu chưa gán trên Inspector
-	if not skill_manager:
+	if not skill_manager and get_tree().current_scene: # Kiểm tra current_scene != null trước khi gọi find_child()
 		skill_manager = get_tree().current_scene.find_child("SkillManager", true, false) as SkillManager
 		
 	if btn_meteor:

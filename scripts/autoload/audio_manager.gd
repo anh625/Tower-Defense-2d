@@ -60,6 +60,7 @@ func _ready() -> void:
 func play_bgm(track_name: String) -> void:
 	# Nếu bản nhạc này đang phát rồi thì giữ nguyên, không phát lại từ đầu
 	if current_bgm_name == track_name and bgm_player.playing:
+		bgm_player.stream_paused = false
 		return
 		
 	var path: String = BGM_TRACKS.get(track_name, track_name)
@@ -71,12 +72,14 @@ func play_bgm(track_name: String) -> void:
 	if stream:
 		current_bgm_name = track_name
 		bgm_player.stream = stream
+		bgm_player.stream_paused = false
 		bgm_player.play()
 
 
 ## Dừng phát nhạc nền
 func stop_bgm() -> void:
 	bgm_player.stop()
+	bgm_player.stream_paused = false
 	current_bgm_name = ""
 
 
@@ -108,7 +111,8 @@ func play_sfx(sfx_name: String, pause_bgm: bool = false) -> void:
 	if pause_bgm and bgm_player.playing:
 		bgm_player.stream_paused = true
 		# Chờ SFX chạy xong (hoặc bị dừng) rồi mới tiếp tục BGM
-		target_player.finished.connect(_on_jingle_finished, CONNECT_ONE_SHOT)
+		if not target_player.finished.is_connected(_on_jingle_finished): # Kiểm tra chống nối trùng tín hiệu finished
+			target_player.finished.connect(_on_jingle_finished, CONNECT_ONE_SHOT) # Chỉ nối một lần an toàn
 
 
 func _on_jingle_finished() -> void:
@@ -128,10 +132,11 @@ func _connect_buttons_recursive(root_node: Node) -> void:
 
 
 func _connect_button_sfx(btn: BaseButton) -> void:
-	var callable := func(): play_sfx("ui_click")
-	if not btn.pressed.is_connected(callable):
-		btn.pressed.connect(callable)
+	if not btn.pressed.is_connected(_on_ui_button_pressed): # Kiểm tra bằng hàm có tên để chống nối trùng thực sự
+		btn.pressed.connect(_on_ui_button_pressed) # Tự động ngắt kết nối an toàn khi AudioManager bị giải phóng
 
+func _on_ui_button_pressed() -> void: # Hàm callback có tên dùng chung cho mọi nút bấm UI
+	play_sfx("ui_click") # Phát hiệu ứng click nút bấm như cũ
 # ==========================================
 # ĐIỀU CHỈNH ÂM LƯỢNG KÊNH AUDIO BUS (SCRUM-70)
 # ==========================================

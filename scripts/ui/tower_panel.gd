@@ -124,18 +124,22 @@ func _get_tower_at_mouse(world_pos: Vector2) -> Tower:
 		
 	var cell: Vector2i = grid_system.world_to_cell(world_pos)
 	if grid_system.occupied_cells.has(cell):
-		return grid_system.occupied_cells[cell] as Tower
+		var cell_tower: Variant = grid_system.occupied_cells[cell] # Dùng Variant để kiểm tra is_instance_valid() an toàn
+		if is_instance_valid(cell_tower): # Chỉ trả về tháp khi instance còn hợp lệ (đồng bộ với vòng lặp bên dưới)
+			return cell_tower as Tower # Ép kiểu an toàn sang Tower
 		
 	# Hỗ trợ khi người chơi click vào phần thân trên của Sprite tháp Isometric
 	for occupied_cell in grid_system.occupied_cells.keys():
-		var tower: Tower = grid_system.occupied_cells[occupied_cell] as Tower
-		if is_instance_valid(tower) and tower.global_position.distance_to(world_pos + Vector2(0, 20)) <= 45.0:
-			return tower
+		var raw_tower: Variant = grid_system.occupied_cells[occupied_cell] # Lưu dưới dạng Variant để kiểm tra is_instance_valid() an toàn trước khi ép kiểu
+		if is_instance_valid(raw_tower) and raw_tower is Tower and raw_tower.global_position.distance_to(world_pos + Vector2(0, 20)) <= 45.0: # Kiểm tra hợp lệ trước rồi mới kiểm tra kiểu và đo khoảng cách
+			return raw_tower as Tower # Ép kiểu an toàn sau khi chắc chắn đối tượng còn hợp lệ
 	return null
 
 
 ## Mở Bảng thông tin khi click vào tháp đã xây
 func select_tower(tower: Tower) -> void:
+	if not is_instance_valid(tower): # Chặn crash tại tower.global_position nếu truyền null hoặc tháp đã bị hủy
+		return # Thoát sớm an toàn
 	selected_tower = tower
 	_update_upgrade_popup_ui()
 	
@@ -310,7 +314,8 @@ func request_place_tower(world_pos: Vector2) -> bool:
 func _draw() -> void:
 	# 1. Vẽ tầm bắn khi đang Preview đặt tháp mới
 	if is_previewing and current_preview_type:
-		var radius: float = current_preview_type.attack_range[0] * 0.4
+		var base_range: float = 150.0 if current_preview_type.attack_range.is_empty() else current_preview_type.attack_range[0] # Lấy tầm bắn mặc định 150.0 nếu mảng rỗng
+		var radius: float = base_range * 0.4 # Quy đổi bán kính theo tỷ lệ scale 0.4
 		var center: Vector2 = preview_indicator.global_position
 		var fill_color = Color(0.2, 1.0, 0.2, 0.2) if is_valid_position else Color(1.0, 0.2, 0.2, 0.2)
 		var border_color = Color(0.2, 1.0, 0.2, 0.8) if is_valid_position else Color(1.0, 0.2, 0.2, 0.8)
@@ -339,7 +344,7 @@ func _on_level_gold_changed(new_gold: int) -> void:
 		
 ## Hàm xử lý khi người chơi bấm vào nút đổi mục tiêu
 func _on_target_mode_pressed() -> void:
-	if not selected_tower:
+	if not is_instance_valid(selected_tower): # Kiểm tra hợp lệ đồng bộ với _on_upgrade_pressed() và _on_sell_pressed()
 		return
 		
 	# Xoay vòng sang chế độ tiếp theo (Đi đầu -> Đi cuối -> Mạnh nhất -> Yếu nhất)
