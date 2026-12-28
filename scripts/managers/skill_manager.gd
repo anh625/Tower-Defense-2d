@@ -67,6 +67,9 @@ func cast_meteor_strike(target_pos: Vector2) -> void:
 
 
 func _spawn_meteor_vfx(target_pos: Vector2) -> void:
+	var vfx_parent: Node = get_tree().current_scene if get_tree().current_scene else get_parent() # Dùng fallback get_parent() nếu current_scene bị null
+	if not vfx_parent: # Thoát sớm an toàn nếu node chưa gắn vào cây Scene
+		return # Ngăn crash khi gọi add_child() trên null
 	# Sinh hiệu ứng hạt nổ lớn từ explosion_fx.tscn
 	if ResourceLoader.exists(EXPLOSION_FX_PATH):
 		var fx_scene: PackedScene = load(EXPLOSION_FX_PATH) as PackedScene
@@ -75,8 +78,7 @@ func _spawn_meteor_vfx(target_pos: Vector2) -> void:
 			fx.global_position = target_pos
 			fx.scale = Vector2(3.5, 3.5)
 			fx.color = Color(1.0, 0.35, 0.1, 1.0)
-			get_tree().current_scene.add_child(fx)
-			
+			vfx_parent.add_child(fx) # Gắn hiệu ứng nổ vào node cha an toàn
 	# Vẽ vòng sóng xung kích lửa bung ra rồi mờ dần
 	var shockwave := Node2D.new()
 	shockwave.global_position = target_pos
@@ -84,9 +86,9 @@ func _spawn_meteor_vfx(target_pos: Vector2) -> void:
 		shockwave.draw_circle(Vector2.ZERO, meteor_radius, Color(1.0, 0.4, 0.1, 0.35))
 		shockwave.draw_arc(Vector2.ZERO, meteor_radius, 0.0, TAU, 48, Color(1.0, 0.2, 0.0, 0.9), 4.0)
 	)
-	get_tree().current_scene.add_child(shockwave)
+	vfx_parent.add_child(shockwave) # Gắn sóng xung kích vào node cha an toàn
 	
-	var tween: Tween = create_tween()
+	var tween: Tween = shockwave.create_tween()
 	tween.tween_property(shockwave, "modulate:a", 0.0, 0.45)
 	tween.tween_callback(shockwave.queue_free)
 
@@ -116,6 +118,9 @@ func cast_freeze_all() -> void:
 
 
 func _spawn_freeze_screen_vfx() -> void:
+	var vfx_parent: Node = get_tree().current_scene if get_tree().current_scene else get_parent() # Dùng fallback get_parent() nếu current_scene bị null
+	if not vfx_parent: # Thoát sớm an toàn nếu node chưa gắn vào cây Scene
+		return # Ngăn crash khi gọi add_child() trên null
 	var canvas := CanvasLayer.new()
 	canvas.layer = 5
 	
@@ -124,8 +129,8 @@ func _spawn_freeze_screen_vfx() -> void:
 	frost_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frost_rect.color = Color(0.4, 0.85, 1.0, 0.28) # Lớp phủ xanh băng bán trong suốt
 	canvas.add_child(frost_rect)
-	get_tree().current_scene.add_child(canvas)
+	vfx_parent.add_child(canvas) # Gắn lớp phủ băng vào node cha an toàn
 	
-	var tween: Tween = create_tween()
+	var tween: Tween = canvas.create_tween() # Gắn Tween vào chính canvas để luôn tự giải phóng sạch
 	tween.tween_property(frost_rect, "color:a", 0.0, freeze_duration)
 	tween.tween_callback(canvas.queue_free)

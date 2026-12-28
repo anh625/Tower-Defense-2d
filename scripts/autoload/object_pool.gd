@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 	# Cập nhật độ mờ tia sét thay vì cấp phát create_tween() cho từng tia
 	for i in range(_active_lightnings.size() - 1, -1, -1):
 		var item: Dictionary = _active_lightnings[i]
-		var line: Line2D = item["line"]
+		var line: Variant = item["line"]
 		if not is_instance_valid(line):
 			_active_lightnings.remove_at(i)
 			continue
@@ -141,14 +141,16 @@ func get_enemy(enemy_scene: PackedScene, target_path: Path2D) -> Enemy:
 
 	var enemy: Enemy = null
 	while not _enemy_pool.is_empty():
-		var candidate: Enemy = _enemy_pool.pop_back()
+		var candidate: Variant = _enemy_pool.pop_back()
 		if is_instance_valid(candidate):
 			enemy = candidate
 			break
 
 	if enemy == null:
-		enemy = enemy_scene.instantiate() as Enemy
+		var inst: Node = enemy_scene.instantiate() # Giữ tham chiếu node vừa tạo để dọn ngay nếu sai kiểu
+		enemy = inst as Enemy # Ép kiểu sang Enemy
 		if not enemy:
+			if inst: inst.free()
 			return null
 	else:
 		if enemy.get_parent():
@@ -165,7 +167,7 @@ func return_enemy(enemy: Enemy) -> void:
 	call_deferred("_finalize_return_enemy", enemy)
 
 
-func _finalize_return_enemy(enemy: Enemy) -> void:
+func _finalize_return_enemy(enemy: Variant) -> void:
 	if not is_instance_valid(enemy):
 		return
 	if enemy.get_parent() != _enemy_container:
@@ -192,14 +194,16 @@ func get_projectile(proj_scene: PackedScene, parent_node: Node) -> Projectile:
 	var proj: Projectile = null
 
 	while not pool.is_empty():
-		var candidate: Projectile = pool.pop_back()
+		var candidate: Variant = pool.pop_back()
 		if is_instance_valid(candidate):
 			proj = candidate
 			break
 
 	if proj == null:
-		proj = proj_scene.instantiate() as Projectile
+		var inst: Node = proj_scene.instantiate() # Giữ tham chiếu node vừa tạo để dọn ngay nếu sai kiểu
+		proj = inst as Projectile # Ép kiểu sang Projectile
 		if not proj:
+			if inst: inst.free()
 			return null
 		proj.source_scene = proj_scene
 	else:
@@ -217,7 +221,7 @@ func return_projectile(proj: Projectile) -> void:
 	call_deferred("_finalize_return_projectile", proj)
 
 
-func _finalize_return_projectile(proj: Projectile) -> void:
+func _finalize_return_projectile(proj: Variant) -> void:
 	if not is_instance_valid(proj):
 		return
 	if proj.source_scene == null:
@@ -248,7 +252,7 @@ func spawn_explosion_vfx(pos: Vector2, fx_scale: Vector2, fx_color: Color) -> vo
 
 	var fx: CPUParticles2D = null
 	while not _explosion_pool.is_empty():
-		var candidate: CPUParticles2D = _explosion_pool.pop_back()
+		var candidate: Variant = _explosion_pool.pop_back()
 		if is_instance_valid(candidate):
 			fx = candidate
 			break
@@ -291,7 +295,7 @@ func spawn_lightning_vfx(
 
 	var line: Line2D = null
 	while not _lightning_pool.is_empty():
-		var candidate: Line2D = _lightning_pool.pop_back()
+		var candidate: Variant = _lightning_pool.pop_back()
 		if is_instance_valid(candidate):
 			line = candidate
 			break

@@ -151,7 +151,8 @@ func _ready() -> void:
 		if close_settings_btn:
 			close_settings_btn.pressed.connect(_on_close_settings_pressed)
 	
-	AudioManager.play_bgm("battle_%d"%level_data.level_id)
+	if level_data: # Kiểm tra level_data != null trước khi đọc level_id
+		AudioManager.play_bgm("battle_%d" % level_data.level_id) # Phát nhạc nền an toàn theo màn
 
 
 ## Khởi tạo trạng thái ban đầu của màn chơi
@@ -192,7 +193,8 @@ func _on_wave_countdown_timeout() -> void:
 
 ## Người chơi chủ động gọi đợt quái sớm (Call Wave Early)
 func call_wave_early(time_delay: float = 1, time_left_next_wave: float = 0) -> void:
-	if current_wave >= level_data.wave_configuration.size() or \
+	if not level_data or \
+	current_wave >= level_data.wave_configuration.size() or \
 	paths_spawned_count < enemy_paths.size():
 		return
 		
@@ -208,7 +210,8 @@ func call_wave_early(time_delay: float = 1, time_left_next_wave: float = 0) -> v
 	wave_countdown_timer.stop()
 	
 	get_tree().create_timer(time_delay).timeout.connect(func():
-		start_wave(current_wave + 1)
+		if is_instance_valid(self) and not is_game_over: # Chỉ gọi wave kế tiếp khi Level còn tồn tại và chưa kết thúc trận
+			start_wave(current_wave + 1) # Kích hoạt wave kế tiếp an toàn
 	)
 
 ## Bắt đầu một Wave cụ thể
@@ -285,7 +288,7 @@ func _start_sub_wave(path_inx:int, sub_idx: int) -> void:
 		
 	enemies_remaining_to_spawn_paths[path_inx] = current_sub_wave_paths[path_inx].enemy_count
 	get_tree().create_timer(current_sub_wave_paths[path_inx].delay_spawn_start_wave, false).timeout.connect(func():
-			if is_instance_valid(self):
+			if is_instance_valid(self) and not is_game_over: # Chặn sinh thêm quái khi màn chơi đã Thắng/Thua
 				_spawn_next_enemy_in_wave(path_inx)
 	)
 

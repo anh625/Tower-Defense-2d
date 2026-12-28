@@ -102,3 +102,9 @@ func _set_bus_volume_linear(bus_name: String, linear_val: float) -> void:
 	else:
 		AudioServer.set_bus_mute(bus_idx, false)
 		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(linear_val))
+
+func _exit_tree() -> void: # Ngắt kết nối tín hiệu Autoload SaveManager khi rời MainMenu
+	if SaveManager.save_imported_success.is_connected(_on_save_imported_success): # Tránh gọi nhầm play_game() sau khi đã chuyển cảnh
+		SaveManager.save_imported_success.disconnect(_on_save_imported_success) # Hủy đăng ký an toàn
+	if SaveManager.save_import_failed.is_connected(_on_save_import_failed): # Tránh giữ kết nối thừa trên Autoload
+		SaveManager.save_import_failed.disconnect(_on_save_import_failed) # Hủy đăng ký an toàn

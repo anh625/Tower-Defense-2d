@@ -173,9 +173,9 @@ func acquire_target() -> Enemy:
 				candidate.hit_shield <= 0 and\
 				best_enemy.hit_armor <= 0 and\
 				candidate.hit_armor <= 0 and\
-				data.tower_id == "tower_archer" and\
+				data != null and data.tower_id == "tower_archer" and\
 				current_level == 3 and\
-				best_enemy.data.armor < candidate.data.armor:
+				best_enemy.data != null and candidate.data != null and best_enemy.data.armor < candidate.data.armor:
 					best_enemy = candidate
 					
 			#TargetMode.LAST:
@@ -552,6 +552,7 @@ func get_target_mode_name() -> String:
 	
 ## Mô tả kỹ năng đặc trưng theo cấp độ của cả 3 tháp
 func get_skill_description() -> String:
-	if not data:
+	if not data or data.description.is_empty(): # Tránh lỗi Index Out of Bounds khi description rỗng
 		return ""
-	return data.description[current_level-1]
+	var idx: int = clampi(current_level - 1, 0, data.description.size() - 1) # Kẹp chỉ số an toàn đồng nhất với các hàm get_current_*()
+	return data.description[idx] # Trả về chuỗi mô tả hợp lệ theo cấp hiện tại

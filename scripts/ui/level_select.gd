@@ -39,6 +39,7 @@ func refresh_level_buttons() -> void:
 	_update_single_level_ui(2, level_2_btn, stars_2_container)
 	_update_single_level_ui(3, level_3_btn, stars_3_container)
 
+var l_icon: Array[String] = ['LockIcon1','LockIcon2','LockIcon3']
 func _update_single_level_ui(level_id: int, btn: Button, stars_box: HBoxContainer) -> void:
 	var is_unlocked: bool = SaveManager.is_level_unlocked(level_id)
 	var stars: int = SaveManager.get_level_stars(level_id)
@@ -47,15 +48,11 @@ func _update_single_level_ui(level_id: int, btn: Button, stars_box: HBoxContaine
 	
 	if btn:
 		btn.disabled = not is_unlocked
-		if is_unlocked:
-			btn.text = "LEVEL %d" % level_id
-			btn.icon = null
-		else:
-			btn.text = "LOCKED"
-			btn.icon = LOCK_ICON
-			btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
-			btn.expand_icon = true
+		btn.text = "LEVEL %d" % level_id
+		btn.icon = null
+		var lock_icon: Node = btn.get_node_or_null(l_icon[level_id - 1]) if level_id >= 1 and level_id <= l_icon.size() else null # Kiểm tra biên chỉ số và dùng get_node_or_null() an toàn
+		if lock_icon:
+			lock_icon.visible = not is_unlocked
 			
 	if stars_box:
 		print("true")
@@ -87,3 +84,7 @@ func go_to_level(level_id: int) -> void:
 
 func on_upload_save_pressed() -> void:
 	SaveManager.trigger_web_file_upload()
+
+func _exit_tree() -> void: # Ngắt kết nối tín hiệu Autoload SaveManager khi rời màn chọn Level
+	if SaveManager.save_imported_success.is_connected(refresh_level_buttons): # Tránh giữ callback thừa trên Autoload
+		SaveManager.save_imported_success.disconnect(refresh_level_buttons) # Hủy đăng ký an toàn

@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://b10vabr6lb1y5" path="res://assets/ui/bg_main_level.png" id="2_ccmqc"]
 [ext_resource type="Texture2D" uid="uid://xngsj7hfxwkd" path="res://assets/ui/level1.png" id="4_8yp2s"]
 [ext_resource type="Texture2D" uid="uid://fapt0d8tmtsv" path="res://assets/ui/star_empty.png" id="5_8ehll"]
+[ext_resource type="Texture2D" uid="uid://dy4gfapdwjl1a" path="res://assets/ui/lock_icon.png" id="5_i7y2i"]
 [ext_resource type="Texture2D" uid="uid://bg1kqu164uch" path="res://assets/ui/level2.png" id="6_i7y2i"]
+[ext_resource type="Texture2D" uid="uid://f07daxkpk70m" path="res://assets/ui/level3.png" id="8_i7y2i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2qwf"]
 content_margin_left = 16.0
@@ -117,7 +119,12 @@ stretch_mode = 6
 [node name="Level1Btn" type="Button" parent="LevelsContainer/Level1Card/VBoxContainer" unique_id=1183166562]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
+size_flags_vertical = 3
 text = "LEVEL 1"
+
+[node name="LockIcon1" type="Sprite2D" parent="LevelsContainer/Level1Card/VBoxContainer/Level1Btn" unique_id=265192300]
+position = Vector2(239, 28)
+texture = ExtResource("5_i7y2i")
 
 [node name="Stars1Label" type="Label" parent="LevelsContainer/Level1Card/VBoxContainer" unique_id=525074390]
 visible = false
@@ -173,6 +180,10 @@ custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "LEVEL 2"
 
+[node name="LockIcon2" type="Sprite2D" parent="LevelsContainer/Level2Card/VBoxContainer/Level2Btn" unique_id=1634024217]
+position = Vector2(239, 28)
+texture = ExtResource("5_i7y2i")
+
 [node name="Stars1Label" type="Label" parent="LevelsContainer/Level2Card/VBoxContainer" unique_id=1702340983]
 visible = false
 layout_mode = 2
@@ -218,7 +229,7 @@ alignment = 1
 [node name="Preview3" type="TextureRect" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1709827488]
 custom_minimum_size = Vector2(268, 175)
 layout_mode = 2
-texture = ExtResource("4_8yp2s")
+texture = ExtResource("8_i7y2i")
 expand_mode = 1
 stretch_mode = 6
 
@@ -226,6 +237,10 @@ stretch_mode = 6
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "LEVEL 3"
+
+[node name="LockIcon3" type="Sprite2D" parent="LevelsContainer/Level3Card/VBoxContainer/Level3Btn" unique_id=1919953976]
+position = Vector2(239, 28)
+texture = ExtResource("5_i7y2i")
 
 [node name="Stars1Label" type="Label" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1465868048]
 visible = false
