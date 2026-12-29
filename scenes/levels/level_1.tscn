@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://ctvtflqw2ta4" path="res://assets/sprites/Enviroument tiles/Spring biome/stones/stone_ground(4).png" id="11_ndtll"]
 [ext_resource type="Texture2D" uid="uid://dpp4426kxaouj" path="res://assets/sprites/Enviroument tiles/Spring biome/trees/tree(1).png" id="12_7h2jl"]
 [ext_resource type="Texture2D" uid="uid://3ct0rnhrrtbg" path="res://assets/sprites/Enviroument tiles/Spring biome/trees/tree(2).png" id="13_mqh5v"]
+[ext_resource type="Texture2D" uid="uid://w0hjep6jfnwo" path="res://assets/others/gate1(1).png" id="15_wtwp4"]
+[ext_resource type="Texture2D" uid="uid://cjvkc088hjlop" path="res://assets/others/Base1(1).png" id="16_iwr0g"]
 
 [sub_resource type="Curve2D" id="Curve2D_dnkej"]
 _data = {
@@ -186,6 +188,16 @@ texture = ExtResource("12_7h2jl")
 position = Vector2(600.4, 308.85)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("13_mqh5v")
+
+[node name="Gate1(1)" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="3" unique_id=1726368448]
+position = Vector2(287, 339)
+texture = ExtResource("15_wtwp4")
+flip_h = true
+
+[node name="Base1(1)" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="4" unique_id=1231713955]
+position = Vector2(1047.0001, 359)
+scale = Vector2(1.0928572, 1.1142857)
+texture = ExtResource("16_iwr0g")
 
 [node name="EnemyPath" parent="." index="3" unique_id=2078967344]
 position = Vector2(-12.2250595, -12.18623)
