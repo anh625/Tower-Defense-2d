@@ -14,6 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://btf72q3c2a8n6" path="res://assets/sprites/Enviroument tiles/Winter biome/snow decoration/snow_decoration(9).png" id="12_o3ttr"]
 [ext_resource type="Texture2D" uid="uid://bqbufx3sa61g3" path="res://assets/sprites/Enviroument tiles/Winter biome/trees/tree_winter(1).png" id="13_kdsi4"]
 [ext_resource type="Texture2D" uid="uid://mfktpun37p67" path="res://assets/sprites/Enviroument tiles/Winter biome/trees/tree_winter(2).png" id="14_kva3v"]
+[ext_resource type="Texture2D" uid="uid://booku5op8eg52" path="res://assets/others/Base3 (2)(1).png" id="15_apo5x"]
+[ext_resource type="Texture2D" uid="uid://cmkqm2u5agk7v" path="res://assets/others/Gate3(1).png" id="15_josfm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_josfm"]
+load_path = "res://.godot/imported/Gate3(1).png-ec34daae0a8742c0d54392975eca2bb5.ctex"
 
 [sub_resource type="Curve2D" id="Curve2D_44gv1"]
 _data = {
@@ -158,7 +163,7 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("14_kva3v")
 
 [node name="TreeWinter(2)3" type="Sprite2D" parent="TowersContainer/BonusUIs/TreeWinter" index="7" unique_id=546215836]
-position = Vector2(519.00006, 147)
+position = Vector2(603, 88)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("14_kva3v")
 
@@ -166,6 +171,24 @@ texture = ExtResource("14_kva3v")
 position = Vector2(456.00006, 350)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("14_kva3v")
+
+[node name="Gate3(1)" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="2" unique_id=1977500365]
+position = Vector2(287, 266)
+texture = ExtResource("15_josfm")
+
+[node name="Gate3(1)2" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="3" unique_id=1757168672]
+position = Vector2(543, 121)
+texture = SubResource("CompressedTexture2D_josfm")
+
+[node name="Base3(2)(1)" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="4" unique_id=431415134]
+position = Vector2(800.00006, 566)
+scale = Vector2(0.8230769, 0.9153844)
+texture = ExtResource("15_apo5x")
+
+[node name="Base3(2)(1)2" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="5" unique_id=891191284]
+position = Vector2(1051, 421)
+scale = Vector2(0.8230769, 0.9153844)
+texture = ExtResource("15_apo5x")
 
 [node name="EnemyPath" parent="." index="3" unique_id=2078967344 groups=["spawn_timers"]]
 curve = SubResource("Curve2D_44gv1")
