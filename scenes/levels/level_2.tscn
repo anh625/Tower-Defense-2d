@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://cnywqhww3qf1u" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(2).png" id="19_oftal"]
 [ext_resource type="Texture2D" uid="uid://ca28p6kuanbfs" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(3).png" id="20_fqy8p"]
 [ext_resource type="Texture2D" uid="uid://bkt2ct56vnxd" path="res://assets/sprites/Enviroument tiles/Desert biome/stones/stone_sand(4).png" id="21_s7kn7"]
+[ext_resource type="Texture2D" uid="uid://gwlah5o1xddc" path="res://assets/others/Base2(1).png" id="22_5niy6"]
+[ext_resource type="Texture2D" uid="uid://6oi370kvi60u" path="res://assets/others/Gate2(1).png" id="23_wikm6"]
 
 [sub_resource type="Curve2D" id="Curve2D_ra442"]
 _data = {
@@ -139,6 +141,19 @@ texture = ExtResource("20_fqy8p")
 position = Vector2(443, 298)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("21_s7kn7")
+
+[node name="Gate2(1)" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="3" unique_id=1943827330]
+position = Vector2(235, 294)
+texture = ExtResource("23_wikm6")
+
+[node name="Gate2(1)2" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="4" unique_id=915140037]
+position = Vector2(582, 94)
+texture = ExtResource("23_wikm6")
+
+[node name="Base2(1)" type="Sprite2D" parent="TowersContainer/BonusUIs" parent_id_path=PackedInt32Array(478087483) index="5" unique_id=1493938400]
+position = Vector2(899, 509.24997)
+scale = Vector2(0.98461497, 1.0730767)
+texture = ExtResource("22_5niy6")
 
 [node name="EnemyPath" parent="." index="3" unique_id=2078967344]
 curve = SubResource("Curve2D_ra442")

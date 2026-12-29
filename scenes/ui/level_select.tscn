@@ -6,8 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://xngsj7hfxwkd" path="res://assets/ui/level1.png" id="4_8yp2s"]
 [ext_resource type="Texture2D" uid="uid://fapt0d8tmtsv" path="res://assets/ui/star_empty.png" id="5_8ehll"]
 [ext_resource type="Texture2D" uid="uid://dy4gfapdwjl1a" path="res://assets/ui/lock_icon.png" id="5_i7y2i"]
+[ext_resource type="Texture2D" uid="uid://673a6vjd6d08" path="res://assets/others/LVL1-no-bg.png" id="5_t2qwf"]
 [ext_resource type="Texture2D" uid="uid://bg1kqu164uch" path="res://assets/ui/level2.png" id="6_i7y2i"]
 [ext_resource type="Texture2D" uid="uid://f07daxkpk70m" path="res://assets/ui/level3.png" id="8_i7y2i"]
+[ext_resource type="Texture2D" uid="uid://bhl7jstgqwfa6" path="res://assets/others/LVL2(1).png" id="9_0rr43"]
+[ext_resource type="Texture2D" uid="uid://do55thk8ny1m" path="res://assets/others/LVL3(1).png" id="11_1t3v0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2qwf"]
 content_margin_left = 16.0
@@ -122,6 +125,10 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "LEVEL 1"
 
+[node name="Lvl1NoBg" type="Sprite2D" parent="LevelsContainer/Level1Card/VBoxContainer/Level1Btn" unique_id=344554874]
+position = Vector2(29, 28)
+texture = ExtResource("5_t2qwf")
+
 [node name="LockIcon1" type="Sprite2D" parent="LevelsContainer/Level1Card/VBoxContainer/Level1Btn" unique_id=265192300]
 position = Vector2(239, 28)
 texture = ExtResource("5_i7y2i")
@@ -184,6 +191,10 @@ text = "LEVEL 2"
 position = Vector2(239, 28)
 texture = ExtResource("5_i7y2i")
 
+[node name="Lvl1NoBg" type="Sprite2D" parent="LevelsContainer/Level2Card/VBoxContainer/Level2Btn" unique_id=777099576]
+position = Vector2(29, 28)
+texture = ExtResource("9_0rr43")
+
 [node name="Stars1Label" type="Label" parent="LevelsContainer/Level2Card/VBoxContainer" unique_id=1702340983]
 visible = false
 layout_mode = 2
@@ -241,6 +252,10 @@ text = "LEVEL 3"
 [node name="LockIcon3" type="Sprite2D" parent="LevelsContainer/Level3Card/VBoxContainer/Level3Btn" unique_id=1919953976]
 position = Vector2(239, 28)
 texture = ExtResource("5_i7y2i")
+
+[node name="Lvl1NoBg" type="Sprite2D" parent="LevelsContainer/Level3Card/VBoxContainer/Level3Btn" unique_id=2024281506]
+position = Vector2(29, 28)
+texture = ExtResource("11_1t3v0")
 
 [node name="Stars1Label" type="Label" parent="LevelsContainer/Level3Card/VBoxContainer" unique_id=1465868048]
 visible = false
